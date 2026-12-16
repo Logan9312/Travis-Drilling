@@ -66,7 +66,7 @@ Hierarchy: fluid heading sizes via Tailwind responsive steps (`text-3xl sm:text-
 - Alt text describes the real scene ("Travis Drilling's rig set up at a water well job site").
 - More owner-supplied photos (rig setups, trucks, crew) will be added; drop them into `static/img/` and swap the `src`.
 - Full-size originals of owner-supplied photos are kept in `static/img/originals/`. Web-sized `.webp` crops made from them sit in `static/img/`; pages only ever load the crops.
-- `/lab` holds Home page design experiments built around those photos (`/lab/a`, `/lab/b`, `/lab/c`). They are marked noindex and are not linked from the site. Once one is chosen, move it into `src/routes/+page.svelte` and delete `src/routes/lab/` along with the `isLab` lines in `Navbar.svelte`.
+- `/lab` holds three whole-site redesigns built around those photos, each with its own header, footer, Home, and Contact: `/lab/signboard`, `/lab/daylight`, `/lab/well`. They share one copy file (`src/routes/lab/content.ts`, the live site's words), are marked noindex, and are not linked from the site. The live header and footer step aside under `/lab/` (`ownChrome` in `src/routes/+layout.svelte`). Experiment-only type and styles are in `src/routes/lab/lab.css`; the extra font files (`archivo-latin-wdth-normal.woff2`, `besley-latin-wght-normal.woff2`) load only on the direction that uses them. Once one is chosen, move it into the real routes and delete `src/routes/lab/`, the `ownChrome` lines, and any font or image the chosen direction does not use.
 
 ## Motion
 
