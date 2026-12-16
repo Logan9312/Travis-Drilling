@@ -65,6 +65,8 @@ Hierarchy: fluid heading sizes via Tailwind responsive steps (`text-3xl sm:text-
 - Real job-site photos live in `static/img/` (`rig.jpg`, `rig_cropped.jpg`, `Drilling_Pit.png`). Hero uses the rig photo with a dark `ink` gradient scrim for white-text legibility.
 - Alt text describes the real scene ("Travis Drilling's rig set up at a water well job site").
 - More owner-supplied photos (rig setups, trucks, crew) will be added; drop them into `static/img/` and swap the `src`.
+- Full-size originals of owner-supplied photos are kept in `static/img/originals/`. Web-sized `.webp` crops made from them sit in `static/img/`; pages only ever load the crops.
+- `/lab` holds Home page design experiments built around those photos (`/lab/a`, `/lab/b`, `/lab/c`). They are marked noindex and are not linked from the site. Once one is chosen, move it into `src/routes/+page.svelte` and delete `src/routes/lab/` along with the `isLab` lines in `Navbar.svelte`.
 
 ## Motion
 

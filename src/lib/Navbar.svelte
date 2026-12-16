@@ -9,7 +9,10 @@
 	let scrollY = $state(0);
 	let activeSection = $state('');
 
-	const isHome = $derived(page.url.pathname === '/');
+	// Design experiments under /lab are alternate Home pages: same overlay and
+	// section tracking, with section links kept on the experiment being viewed.
+	const isLab = $derived(page.url.pathname.startsWith('/lab/'));
+	const isHome = $derived(page.url.pathname === '/' || isLab);
 	// Home has a full-bleed photo hero; the bar overlays it until the visitor
 	// scrolls or opens the menu, then turns solid. It stays pinned everywhere so
 	// the call button is always one tap away.
@@ -37,6 +40,10 @@
 		}
 		activeSection = current;
 	});
+
+	function hrefFor(href: string) {
+		return isLab && href.startsWith('/#') ? href.slice(1) : href;
+	}
 
 	function isCurrent(href: string) {
 		if (href.startsWith('/#')) return isHome && activeSection === href.slice(2);
@@ -71,7 +78,7 @@
 				{#each navItems as item (item.href)}
 					<li>
 						<a
-							href={item.href}
+							href={hrefFor(item.href)}
 							aria-current={isCurrent(item.href)
 								? item.href.startsWith('/#')
 									? 'location'
@@ -119,7 +126,7 @@
 				{#each navItems as item (item.href)}
 					<li class="border-b border-slate-100 last:border-0">
 						<a
-							href={item.href}
+							href={hrefFor(item.href)}
 							aria-current={isCurrent(item.href) ? 'page' : undefined}
 							onclick={() => (menuOpen = false)}
 							class="flex min-h-13 items-center justify-between text-lg font-bold active:bg-slate-50 {isCurrent(
