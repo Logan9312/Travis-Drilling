@@ -11,7 +11,7 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<section class="bg-white py-20 sm:py-28">
+<section class="py-20 sm:py-28">
 	<div class="page-container">
 		<SectionHeading title={notFound ? 'Page not found' : 'Something went wrong'} level={1}>
 			{notFound
@@ -23,7 +23,7 @@
 			<CallButton surface="light" class="w-full sm:w-auto" />
 			<a
 				href="/"
-				class="text-ink hover:border-ink focus-visible:ring-ink inline-flex min-h-14 items-center justify-center rounded-md border-2 border-slate-400 px-7 text-lg font-bold transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+				class="text-ink hover:border-ink focus-visible:ring-ink inline-flex min-h-14 items-center justify-center rounded-md border-2 border-stone-400 px-7 text-lg font-bold transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
 			>
 				Back to home
 			</a>

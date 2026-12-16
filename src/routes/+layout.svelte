@@ -6,9 +6,6 @@
 	let { children } = $props();
 
 	const canonical = $derived(`https://www.travisdrilling.ca${page.url.pathname}`);
-	// Each design experiment under /lab/<name> is a whole site with its own
-	// header and footer, so the live ones step aside there.
-	const ownChrome = $derived(page.url.pathname.startsWith('/lab/'));
 </script>
 
 <svelte:head>
@@ -121,15 +118,11 @@
 		}
 	</script>
 
-	{#if ownChrome}
+	<Navbar />
+
+	<main class="flex grow flex-col">
 		{@render children()}
-	{:else}
-		<Navbar />
+	</main>
 
-		<main class="flex grow flex-col">
-			{@render children()}
-		</main>
-
-		<Footer />
-	{/if}
+	<Footer />
 </div>

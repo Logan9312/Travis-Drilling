@@ -10,10 +10,6 @@
 	let activeSection = $state('');
 
 	const isHome = $derived(page.url.pathname === '/');
-	// Home has a full-bleed photo hero; the bar overlays it until the visitor
-	// scrolls or opens the menu, then turns solid. It stays pinned everywhere so
-	// the call button is always one tap away.
-	const overlay = $derived(isHome && !menuOpen && scrollY < 24);
 
 	const sectionIds = navItems
 		.filter((item) => item.href.startsWith('/#'))
@@ -46,23 +42,10 @@
 
 <svelte:window bind:scrollY onkeydown={(e) => e.key === 'Escape' && (menuOpen = false)} />
 
-<nav
-	aria-label="Main"
-	class="{isHome
-		? 'fixed'
-		: 'sticky'} top-0 z-50 w-full transition-[background-color,box-shadow] {overlay
-		? 'bg-transparent'
-		: 'bg-white shadow-sm'}"
->
-	<div class="page-container flex items-center justify-between gap-3 py-2.5 lg:py-3">
+<nav aria-label="Main" class="sticky top-0 z-50 w-full border-b border-stone-200 bg-white">
+	<div class="page-container flex items-center justify-between gap-3 py-2">
 		<a href="/" class="shrink-0" aria-label="Travis Drilling, home">
-			<img
-				src={overlay ? '/img/logo_white.png' : '/img/logo.png'}
-				width="80"
-				height="80"
-				alt=""
-				class="h-14 w-14 lg:h-18 lg:w-18"
-			/>
+			<img src="/img/logo.png" width="612" height="408" alt="" class="h-14 w-auto lg:h-[4.5rem]" />
 		</a>
 
 		<!-- Desktop -->
@@ -77,27 +60,25 @@
 									? 'location'
 									: 'page'
 								: undefined}
-							class="border-b-2 py-1 font-bold transition-colors {isCurrent(item.href)
+							class="hover:text-ink border-b-[3px] py-1 text-lg font-bold text-stone-700 {isCurrent(
+								item.href
+							)
 								? 'border-brand'
-								: 'border-transparent'} {overlay
-								? 'text-white hover:border-white/60'
-								: 'hover:text-ink text-slate-700 hover:border-slate-300'}"
+								: 'border-transparent hover:border-stone-300'}"
 						>
 							{item.label}
 						</a>
 					</li>
 				{/each}
 			</ul>
-			<CallButton size="sm" surface={overlay ? 'dark' : 'light'} />
+			<CallButton size="sm" surface="light" />
 		</div>
 
 		<!-- Phone: the call button never hides behind the menu -->
 		<div class="flex items-center gap-1 lg:hidden">
-			<CallButton size="sm" surface={overlay ? 'dark' : 'light'} />
+			<CallButton size="sm" surface="light" />
 			<button
-				class="{overlay
-					? 'text-white'
-					: 'text-ink'} -mr-2 flex h-11 w-11 items-center justify-center rounded-md"
+				class="text-ink -mr-2 flex h-11 w-11 items-center justify-center rounded-md"
 				type="button"
 				onclick={() => (menuOpen = !menuOpen)}
 				aria-expanded={menuOpen}
@@ -114,15 +95,15 @@
 	</div>
 
 	{#if menuOpen}
-		<div id="mobile-menu" class="border-t border-slate-200 bg-white shadow-lg lg:hidden">
+		<div id="mobile-menu" class="border-t border-stone-200 bg-white shadow-lg lg:hidden">
 			<ul class="page-container py-2">
 				{#each navItems as item (item.href)}
-					<li class="border-b border-slate-100 last:border-0">
+					<li class="border-b border-stone-200 last:border-0">
 						<a
 							href={item.href}
 							aria-current={isCurrent(item.href) ? 'page' : undefined}
 							onclick={() => (menuOpen = false)}
-							class="flex min-h-13 items-center justify-between text-lg font-bold active:bg-slate-50 {isCurrent(
+							class="flex min-h-13 items-center justify-between text-lg font-bold active:bg-stone-100 {isCurrent(
 								item.href
 							)
 								? 'text-brand-deep'

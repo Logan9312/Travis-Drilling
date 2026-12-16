@@ -3,11 +3,11 @@
 @plugin '@tailwindcss/typography';
 
 @font-face {
-	font-family: 'Archivo';
+	font-family: 'Besley';
 	font-style: normal;
-	font-weight: 100 900;
+	font-weight: 400 900;
 	font-display: swap;
-	src: url('/fonts/archivo-latin-wght-normal.woff2') format('woff2');
+	src: url('/fonts/besley-latin-wght-normal.woff2') format('woff2');
 }
 
 @font-face {
@@ -31,13 +31,18 @@
 	--font-sans:
 		'Atkinson Hyperlegible', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
 		'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-	/* Display: sturdy industrial grotesque, steel-stamped / signage weight. */
-	--font-display: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+	/* Display: a Clarendon, the face of farm gate signs and truck doors. */
+	--font-display: 'Besley', Georgia, 'Times New Roman', serif;
 
 	/* Brand identity: Deep Sky Blue from the logo. Fixed. Paired with logo black. */
-	--color-brand: #00bfff; /* logo blue — fills, icons on dark, the call button */
-	--color-brand-deep: #0077a3; /* accessible blue for text/links on light surfaces */
-	--color-ink: #0b1117; /* logo black — dark sections, headings */
+	--color-brand: #00bfff; /* logo blue — the call button, rules, sign pinstripe */
+	--color-brand-deep: #0077a3; /* accessible blue for text/links on white and snow */
+	--color-ink: #231c15; /* warm soil black — headings, sign borders, footer */
+
+	/* Prairie neutrals, taken from the job-site photos. Warm greys are Tailwind stone-*. */
+	--color-snow: #fbf8f2; /* page background */
+	--color-straw: #f1e7cf; /* alternate section band */
+	--color-wheat: #c79a4b; /* dividers and list markers */
 }
 
 /*
@@ -64,24 +69,53 @@
 
 	body {
 		font-family: var(--font-sans);
-		color: var(--color-slate-700);
-		background-color: #ffffff;
+		color: var(--color-stone-700);
+		background-color: var(--color-snow);
 		-webkit-font-smoothing: antialiased;
 		text-rendering: optimizeLegibility;
 	}
 
-	/* Display face carries all headings; balance short lines, tighten only slightly. */
+	/* Display face carries all headings; balance short lines. */
 	h1,
 	h2,
 	h3,
 	h4 {
 		font-family: var(--font-display);
 		text-wrap: balance;
-		letter-spacing: -0.02em;
+		letter-spacing: -0.01em;
 	}
 
 	p {
 		text-wrap: pretty;
+	}
+}
+
+/* A painted sign board: white panel, black edge, blue pinstripe. Holds the
+   name and the phone number, the way the sign at the end of a lane does. */
+@utility sign {
+	position: relative;
+	background-color: #ffffff;
+	border: 3px solid var(--color-ink);
+	border-radius: 0.625rem;
+	box-shadow: 0 18px 30px -22px rgb(35 28 21 / 0.7);
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 5px;
+		border: 2px solid var(--color-brand);
+		border-radius: 0.3rem;
+		pointer-events: none;
+	}
+}
+
+/* A photo print: white border and a soft shadow, like the ones on an office wall. */
+@utility print {
+	background-color: #ffffff;
+	padding: 0.5rem;
+	border: 1px solid var(--color-stone-300);
+	box-shadow: 0 18px 30px -22px rgb(35 28 21 / 0.6);
+	@media (width >= 40rem) {
+		padding: 0.625rem;
 	}
 }
 

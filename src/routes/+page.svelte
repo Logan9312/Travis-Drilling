@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Drill, Wrench, Gauge, Droplets, Waves, Shovel, ArrowDown } from 'lucide-svelte';
+	import { ArrowDown } from 'lucide-svelte';
 	import CallButton from '$lib/CallButton.svelte';
 	import CopyEmailButton from '$lib/CopyEmailButton.svelte';
 	import SectionHeading from '$lib/SectionHeading.svelte';
@@ -7,34 +7,28 @@
 
 	const services = [
 		{
-			icon: Drill,
 			title: 'Water Well Drilling',
 			description: 'New water wells drilled for agricultural and residential properties.'
 		},
 		{
-			icon: Wrench,
 			title: 'Servicing & Repair',
 			description:
 				'Service and repair on existing wells, with a range of replacement parts on hand.'
 		},
 		{
-			icon: Gauge,
 			title: 'Pump Installation & Repair',
 			description: 'Supply, installation, and repair of well pumps.'
 		},
 		{
-			icon: Droplets,
 			title: 'Water & Well Testing',
 			description: 'Testing to check your well water and flow.'
 		},
 		{
-			icon: Waves,
 			title: 'Abandonment & Shocking',
 			description:
 				'Decommissioning of unproductive wells, plus shocking and disinfection to keep a well healthy.'
 		},
 		{
-			icon: Shovel,
 			title: 'Backhoe & Trenching',
 			description: 'Trenching and the installation or repair of underground water lines.'
 		}
@@ -68,50 +62,33 @@
 	/>
 </svelte:head>
 
-<!-- Hero -->
-<section
-	class="bg-ink relative flex min-h-[74svh] flex-col justify-center overflow-hidden lg:min-h-[78svh]"
->
-	<picture class="absolute inset-0">
-		<source media="(min-width: 64rem)" srcset="/img/rig.webp" />
-		<img
-			src="/img/rig_cropped.webp"
-			alt=""
-			width="672"
-			height="921"
-			fetchpriority="high"
-			class="h-full w-full object-cover"
-		/>
-	</picture>
-	<!-- Scrim weighted to the left, where all the text sits; lets the right-side sky stay bright -->
-	<div
-		class="from-ink/85 via-ink/45 absolute inset-0 bg-gradient-to-r to-transparent"
-		aria-hidden="true"
-	></div>
-	<div
-		class="from-ink/50 absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t to-transparent"
-		aria-hidden="true"
-	></div>
+<!-- Hero: a job-site photo with the company's sign set into the bottom of it -->
+<section>
+	<img
+		src="/img/frost_hero_960.webp"
+		srcset="/img/frost_hero_960.webp 960w, /img/frost_hero.webp 1920w"
+		sizes="100vw"
+		alt="Travis Drilling's rig and trucks on a frosted field at sunrise"
+		width="960"
+		height="576"
+		fetchpriority="high"
+		class="block aspect-[4/3] w-full object-cover object-[75%_50%] sm:aspect-auto sm:h-[58svh] sm:object-[50%_32%] lg:h-[68svh]"
+	/>
 
-	<div class="page-container relative z-10 pt-24 pb-12 lg:pt-28 lg:pb-16">
-		<div class="max-w-3xl">
-			<h1
-				class="font-display text-5xl font-extrabold tracking-tight text-white [text-shadow:0_1px_2px_rgb(11_17_23_/_0.6),0_4px_18px_rgb(11_17_23_/_0.4)] sm:text-7xl lg:text-8xl"
-			>
-				Travis Drilling <span class="text-brand">LTD.</span>
+	<div class="page-container relative -mt-8 pb-16 sm:-mt-[11svh] sm:pb-20">
+		<div class="sign mx-auto max-w-4xl px-6 py-9 text-center sm:px-12 sm:py-8">
+			<h1 class="font-display text-ink text-4xl font-extrabold sm:text-5xl lg:text-6xl">
+				Travis Drilling LTD.
 			</h1>
-
-			<p
-				class="mt-6 max-w-xl text-lg leading-relaxed text-white [text-shadow:0_1px_8px_rgb(11_17_23_/_0.6)] sm:text-xl"
-			>
+			<div class="bg-brand mx-auto mt-5 h-1.5 w-20" aria-hidden="true"></div>
+			<p class="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-stone-700 sm:text-xl">
 				Water well drilling and service for farms and homes around Onoway, Alberta.
 			</p>
-
-			<div class="mt-9 flex flex-col gap-3 sm:flex-row">
-				<CallButton />
+			<div class="mt-7 flex flex-col items-center justify-center gap-x-7 gap-y-2 sm:flex-row">
+				<CallButton surface="light" class="w-full sm:w-auto" />
 				<a
 					href="#services"
-					class="focus-visible:ring-offset-ink inline-flex min-h-14 items-center justify-center gap-2 rounded-md px-3 text-lg font-bold text-white underline decoration-white/50 underline-offset-[6px] [text-shadow:0_1px_6px_rgb(11_17_23_/_0.7)] hover:decoration-white focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:outline-none"
+					class="text-ink decoration-brand focus-visible:ring-ink inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-2 text-lg font-bold underline decoration-[3px] underline-offset-[6px] focus-visible:ring-2 focus-visible:outline-none"
 				>
 					Our services
 					<ArrowDown class="h-5 w-5" aria-hidden="true" />
@@ -122,95 +99,153 @@
 </section>
 
 <!-- Services: what we do -->
-<section id="services" class="scroll-mt-20 bg-white pt-14 pb-20 sm:pt-16 sm:pb-28 lg:scroll-mt-24">
-	<div class="page-container">
-		<SectionHeading title="What we do">
-			Drilling, servicing, and maintaining water wells for agricultural and residential properties.
-		</SectionHeading>
+<section id="services" class="scroll-mt-24 pb-20 sm:pb-28 lg:scroll-mt-28">
+	<div
+		class="page-container grid items-start gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_26rem]"
+	>
+		<div>
+			<SectionHeading title="What we do">
+				Drilling, servicing, and maintaining water wells for agricultural and residential
+				properties.
+			</SectionHeading>
 
-		<ul class="mt-12 grid gap-x-12 border-t border-slate-200 sm:grid-cols-2 lg:grid-cols-3">
-			{#each services as service (service.title)}
-				<li class="flex gap-5 border-b border-slate-200 py-7">
-					<div class="text-brand-deep mt-0.5 shrink-0">
-						<service.icon class="h-7 w-7" strokeWidth={1.75} aria-hidden="true" />
-					</div>
-					<div>
-						<h3 class="font-display text-ink text-xl font-bold">{service.title}</h3>
-						<p class="mt-1.5 leading-relaxed text-slate-600">{service.description}</p>
-					</div>
-				</li>
-			{/each}
-		</ul>
-	</div>
-</section>
+			<ul class="border-wheat/70 mt-10 grid gap-x-10 border-t-2 sm:grid-cols-2">
+				{#each services as service (service.title)}
+					<li class="border-wheat/70 flex gap-4 border-b border-dashed py-6">
+						<svg
+							viewBox="0 0 16 20"
+							class="text-brand mt-1.5 h-5 w-4 shrink-0"
+							fill="currentColor"
+							aria-hidden="true"
+						>
+							<path d="M8 0S0 9 0 12.500a8 8 0 0 0 16 0C16 9 8 0 8 0z" />
+						</svg>
+						<div>
+							<h3 class="font-display text-ink text-xl font-bold">{service.title}</h3>
+							<p class="mt-1.5 leading-relaxed text-stone-700">{service.description}</p>
+						</div>
+					</li>
+				{/each}
+			</ul>
+		</div>
 
-<!-- Service area: where we work -->
-<section id="area" class="scroll-mt-20 lg:scroll-mt-24 bg-slate-50 py-20 sm:py-28">
-	<div class="page-container">
-		<SectionHeading title="Service area">
-			Based in Onoway. We work in these communities and nearby areas:
-		</SectionHeading>
-
-		<ul
-			class="text-ink mt-10 columns-2 gap-x-10 text-lg font-semibold sm:columns-3 lg:columns-5"
-			aria-label="Towns served"
-		>
-			{#each serviceArea as town (town)}
-				<li class="flex items-center gap-3 py-1.5 break-inside-avoid">
-					<span class="bg-brand h-1.5 w-1.5 shrink-0 rounded-full" aria-hidden="true"></span>
-					{town}
-				</li>
-			{/each}
-		</ul>
-		<p class="mt-8 text-lg text-slate-700">
-			Outside these towns? We cover the surrounding area too.
-			<a
-				href={phone.href}
-				class="text-brand-deep hover:text-ink font-bold whitespace-nowrap underline underline-offset-4"
-				>Call {phone.display}</a
-			> to check.
-		</p>
-	</div>
-</section>
-
-<!-- About: who we are -->
-<section id="about" class="scroll-mt-20 lg:scroll-mt-24 bg-white py-20 sm:py-28">
-	<div class="page-container">
-		<div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+		<div class="print">
 			<img
-				src="/img/Drilling_Pit.jpg"
-				alt="A Travis Drilling water well drilling pit at a job site"
-				width="750"
-				height="536"
-				class="order-2 aspect-[4/3] w-full object-cover lg:order-1"
+				src="/img/crew_600.webp"
+				srcset="/img/crew_600.webp 600w, /img/crew_900.webp 900w"
+				sizes="(min-width: 64rem) 26rem, 92vw"
+				alt="Three Travis Drilling crew members in blue coveralls working at the base of the drill mast"
+				width="600"
+				height="800"
 				loading="lazy"
+				class="aspect-[3/4] w-full object-cover"
 			/>
-
-			<div class="order-1 lg:order-2">
-				<SectionHeading title="About Travis Drilling" />
-				<p class="mt-6 text-lg leading-relaxed text-slate-700">
-					Travis Drilling is a locally owned and operated water well business based in Onoway,
-					Alberta. We drill new wells and look after existing ones for farms and homes across the
-					area.
-				</p>
-			</div>
 		</div>
 	</div>
 </section>
 
-<!-- Contact: the call -->
-<section id="contact" class="bg-ink py-20 sm:py-28">
-	<div class="page-container">
-		<SectionHeading title="Get an estimate" surface="dark">
-			Need a well drilled, a pump repaired, or your water tested? Give us a call.
-		</SectionHeading>
+<!-- Service area: where we work -->
+<section
+	id="area"
+	class="bg-straw border-wheat/50 scroll-mt-20 border-y py-20 sm:py-28 lg:scroll-mt-24"
+>
+	<div class="page-container grid items-center gap-x-14 gap-y-12 lg:grid-cols-2">
+		<div class="lg:order-2">
+			<SectionHeading title="Service area">
+				Based in Onoway. We work in these communities and nearby areas:
+			</SectionHeading>
 
-		<div class="mt-10 flex flex-col items-start gap-5">
-			<CallButton class="w-full sm:w-auto" />
-			<p class="flex flex-wrap items-center gap-x-2 text-slate-300">
-				<span>Or email</span>
-				<CopyEmailButton {email} tone="dark" textClass="font-bold" />
+			<ul
+				class="text-ink mt-8 columns-2 gap-x-8 text-lg font-bold sm:columns-3 lg:columns-2 xl:columns-3"
+				aria-label="Towns served"
+			>
+				{#each serviceArea as town (town)}
+					<li class="flex break-inside-avoid items-center gap-2.5 py-1.5">
+						<span class="bg-wheat h-2 w-2 shrink-0 rotate-45" aria-hidden="true"></span>
+						{town}
+					</li>
+				{/each}
+			</ul>
+			<p class="mt-8 text-lg text-stone-800">
+				Outside these towns? We cover the surrounding area too.
+				<a
+					href={phone.href}
+					class="text-ink decoration-brand hover:decoration-ink font-bold whitespace-nowrap underline decoration-[3px] underline-offset-4"
+					>Call {phone.display}</a
+				> to check.
 			</p>
+		</div>
+
+		<div class="print lg:order-1">
+			<img
+				src="/img/hilltop_rig_800.webp"
+				srcset="/img/hilltop_rig_800.webp 800w, /img/hilltop_rig.webp 1415w"
+				sizes="(min-width: 64rem) 36rem, 92vw"
+				alt="The Travis Drilling rig set up on a grassy hilltop, seen from the air late in the day"
+				width="800"
+				height="735"
+				loading="lazy"
+				class="aspect-[4/3] w-full object-cover object-[50%_18%]"
+			/>
+		</div>
+	</div>
+</section>
+
+<!-- About: who we are -->
+<section id="about" class="scroll-mt-20 py-20 sm:py-28 lg:scroll-mt-24">
+	<div class="page-container grid items-center gap-x-14 gap-y-12 lg:grid-cols-2">
+		<div>
+			<SectionHeading title="About Travis Drilling" />
+			<p class="mt-6 max-w-xl text-lg leading-relaxed text-stone-700 sm:text-xl sm:leading-relaxed">
+				Travis Drilling is a locally owned and operated water well business based in Onoway,
+				Alberta. We drill new wells and look after existing ones for farms and homes across the
+				area.
+			</p>
+		</div>
+
+		<div class="print">
+			<img
+				src="/img/treeline_800.webp"
+				srcset="/img/treeline_800.webp 800w, /img/treeline_1600.webp 1600w"
+				sizes="(min-width: 64rem) 36rem, 92vw"
+				alt="The Travis Drilling rig and trucks set up beside a stand of poplar in the snow, with the crew working at the mast"
+				width="800"
+				height="600"
+				loading="lazy"
+				class="aspect-[4/3] w-full object-cover"
+			/>
+		</div>
+	</div>
+</section>
+
+<!-- Contact: the call, on the sign again -->
+<section id="contact" class="bg-straw border-wheat/50 border-t py-20 sm:py-28">
+	<div class="page-container grid items-center gap-x-14 gap-y-12 lg:grid-cols-2">
+		<div class="sign px-6 py-9 sm:px-10 sm:py-11">
+			<SectionHeading title="Get an estimate">
+				Need a well drilled, a pump repaired, or your water tested? Give us a call.
+			</SectionHeading>
+
+			<div class="mt-8 flex flex-col items-start gap-5">
+				<CallButton surface="light" class="w-full sm:w-auto" />
+				<p class="flex flex-wrap items-center gap-x-2 text-stone-700">
+					<span>Or email</span>
+					<CopyEmailButton {email} textClass="font-bold" />
+				</p>
+			</div>
+		</div>
+
+		<div class="print">
+			<img
+				src="/img/sunset_800.webp"
+				srcset="/img/sunset_800.webp 800w, /img/sunset_1600.webp 1600w"
+				sizes="(min-width: 64rem) 36rem, 92vw"
+				alt="Travis Drilling's trucks and drill mast on a snowy field as the sun sets behind them"
+				width="800"
+				height="745"
+				loading="lazy"
+				class="aspect-[4/3] w-full object-cover object-[50%_60%]"
+			/>
 		</div>
 	</div>
 </section>

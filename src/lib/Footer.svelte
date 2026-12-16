@@ -4,21 +4,25 @@
 	import { email, location, navItems, phone } from '$lib/site';
 </script>
 
-<footer class="bg-ink">
+<footer class="bg-ink border-brand border-t-[6px]">
 	<div class="page-container py-14">
 		<div class="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
 			<div>
-				<img src="/img/logo_white.png" alt="Travis Drilling" class="mb-4 h-14 w-auto" />
-				<p class="max-w-xs leading-relaxed text-slate-400">
+				<img
+					src="/img/logo_white.png"
+					width="612"
+					height="408"
+					alt="Travis Drilling"
+					class="mb-4 h-20 w-auto"
+				/>
+				<p class="max-w-xs text-lg leading-relaxed text-stone-300">
 					Locally owned and operated in {location}.
 				</p>
 			</div>
 
 			<div>
-				<h2 class="font-display mb-4 text-sm font-bold tracking-wider text-white uppercase">
-					Contact
-				</h2>
-				<ul class="space-y-3 text-slate-300">
+				<h2 class="font-display mb-3 text-xl font-bold text-white">Contact</h2>
+				<ul class="space-y-2 text-lg text-stone-200">
 					<li>
 						<a
 							href={phone.href}
@@ -40,15 +44,13 @@
 			</div>
 
 			<nav aria-label="Footer">
-				<h2 class="font-display mb-4 text-sm font-bold tracking-wider text-white uppercase">
-					Pages
-				</h2>
+				<h2 class="font-display mb-3 text-xl font-bold text-white">Pages</h2>
 				<ul class="space-y-1">
 					{#each navItems as item (item.href)}
 						<li>
 							<a
 								href={item.href}
-								class="inline-flex min-h-10 items-center text-slate-300 transition-colors hover:text-white"
+								class="inline-flex min-h-10 items-center text-lg text-stone-200 transition-colors hover:text-white"
 							>
 								{item.label}
 							</a>
@@ -59,7 +61,7 @@
 		</div>
 
 		<div class="mt-12 border-t border-white/10 pt-6">
-			<p class="text-sm text-slate-400">
+			<p class="text-sm text-stone-400">
 				&copy; {new Date().getFullYear()} Travis Drilling LTD.
 			</p>
 		</div>

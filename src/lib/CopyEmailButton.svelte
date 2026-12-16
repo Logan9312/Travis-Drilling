@@ -27,7 +27,7 @@
 			? 'border-brand bg-brand text-ink'
 			: tone === 'dark'
 				? 'border-white/60 text-white group-hover:border-white'
-				: 'border-slate-400 text-slate-700 group-hover:border-brand-deep group-hover:text-brand-deep'
+				: 'border-stone-400 text-stone-700 group-hover:border-brand-deep group-hover:text-brand-deep'
 	);
 
 	function copyWithFallback(text: string) {
