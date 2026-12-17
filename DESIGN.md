@@ -23,6 +23,7 @@ Each concept has one owner, ordered by what visitors come for:
 | Other ways to reach them | `/Contact` (phone, email, location); footer as reference |
 | Who is the company?      | Home `#about`                                            |
 
+- Home runs in the motto's order: About, Service area, What we do, then the phone number. The hero already says what the company does and carries the call button, and the menu and the hero's "Our services" link jump straight to the services list.
 - Nav and footer share one link list (`navItems` in `src/lib/site.ts`): Services, Service area, About, Contact. Phone, email, and location also live only in `site.ts`.
 - There is no standalone About page: it repeated Home without adding facts. `/About` (any casing) redirects to `/#about` in `src/hooks.server.ts`; lowercase `/contact` redirects to `/Contact`. If the owner supplies facts that only an About page can hold (who runs it, how long), restore the page and drop the redirect.
 - Unknown URLs get a branded not-found page (`src/routes/+error.svelte`) with the call button and a way home.
@@ -50,6 +51,7 @@ Strategy: **restrained** — white/`slate-50` surfaces alternating with `ink` ba
 Loaded via Google Fonts in `src/app.html`.
 
 - **Display — Archivo** (`--font-display`), weights 400–900. All headings. Sturdy industrial grotesque; steel-stamped / signage feel. Headings use `letter-spacing: -0.02em` and `text-wrap: balance`.
+- **Poster — League Gothic** (`--font-poster`). The motto and the big phone number only. A tall American gothic, the face of auction bills and truck doors; chosen because the owner found the motto odd in the heading face. Never for headings or body.
 - **Body — Atkinson Hyperlegible** (`--font-sans`), 400/700 + italics. Chosen for legibility (older / rural / low-signal readers); doubles as the accessibility commitment.
 
 Hierarchy: fluid heading sizes via Tailwind responsive steps (`text-3xl sm:text-4xl` for sections, up to `text-5xl/7xl/8xl` for the hero h1). Body at `text-lg` with relaxed leading.
@@ -60,14 +62,16 @@ Hierarchy: fluid heading sizes via Tailwind responsive steps (`text-3xl sm:text-
 - Section rhythm: `py-20 sm:py-28`, alternating `white` / `slate-50` / `ink` backgrounds.
 - Each section heading gets a short blue underline rule (`h-1 w-14 bg-brand`) instead of an uppercase eyebrow. Use `SectionHeading.svelte`; all sections are left-aligned.
 - **Hero:** on desktop the sunrise photo fills the section and the name, one-line description and call button sit in the sky above the trucks, with only the sky darkened. Below `lg` the photo stands alone and the same text follows on an `ink` panel, so nothing covers the trucks.
-- **Services are a plain list, not a card grid** — title + one factual line, two columns under a 2px `ink` rule with hairline dividers, beside the crew photo. No icons: rows of line icons read as a software site.
-- Service area is a plain multi-column town list (Onoway first, then alphabetical) with a short blue bar before each town, followed by one line with a call link for towns not listed. The hilltop photo fills the other half of the section on desktop.
-- **Motto (`Motto.svelte`):** "Eat Beef / Burn Diesel / Drill" in white capitals in the evening sky of the sunset photo, full width, between About and the contact band. It has its own lettering, deliberately not the heading face: the owner found it odd when the motto matched the site font. Three candidate faces are in the component until the owner picks one. It appears once on the page.
+- **The motto runs the page.** Its three lines open the three Home sections, in the owner's order: _Eat Beef_ opens About (who we are), _Burn Diesel_ opens Service area (where we drive to), _Drill_ opens What we do. This is the site's one big idea; do not add a second.
+- **Motto bands (`MottoBand.svelte`):** each line is lettered in white League Gothic capitals into the sky of a full-width job photo, and masked with a "sky map" of the same photo so the rig, trees and trucks stand in front of the letters (a magazine title behind the cover subject). Positions are set per photo so the mast stands between words or under a letter and never hides one. Sizes are in `cqw`, so phone and desktop compositions scale exactly. The photo crops and masks are made together by a script (see Imagery).
+- **Text under each band:** heading on the left, content on the right from `lg` up; stacked on phones. The About text is set large. Services are a plain two-column list under a 2px `ink` rule: title + one factual line, no icons (rows of line icons read as a software site).
+- Service area is a multi-column town list in bold Archivo (Onoway first, then alphabetical) with a short blue bar before each town, followed by one line with a call link for towns not listed.
+- **Contact:** the phone number itself, in League Gothic at truck-door size in logo blue, is the call link.
 - **Corner radius:** a small, consistent radius softens the hard industrial edges without going soft/pill. Buttons and labels use `rounded-md` (6px). The square section underline rules (`h-1 w-14 bg-brand`) and full-bleed image blocks stay sharp.
 
 ## Imagery
 
-- Owner-supplied job-site photos: originals in `static/img/originals/`, web crops in `static/img/`. Home uses one per section: frost sunrise (hero), crew at the rig (services), hilltop from the air (service area), rig by the poplars with the company name on its side (about), sunset (motto band).
+- Owner-supplied job-site photos: originals in `static/img/originals/`, web crops in `static/img/`. Home uses the frost sunrise for the hero and three motto bands: crew at the rig (Eat Beef), sunset with the trucks' lights on (Burn Diesel), rig by the poplars from the air (Drill). Each band has a tall crop for phones, a wide crop from 640px up, and a `_sky` mask for each. The hilltop photo is not used yet.
 - Alt text describes the real scene in plain words.
 - New photos from the owner: add the original, make a crop, swap the `src`.
 

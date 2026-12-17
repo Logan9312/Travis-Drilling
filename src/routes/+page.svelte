@@ -2,7 +2,7 @@
 	import { ArrowDown } from 'lucide-svelte';
 	import CallButton from '$lib/CallButton.svelte';
 	import CopyEmailButton from '$lib/CopyEmailButton.svelte';
-	import Motto from '$lib/Motto.svelte';
+	import MottoBand from '$lib/MottoBand.svelte';
 	import SectionHeading from '$lib/SectionHeading.svelte';
 	import { email, phone } from '$lib/site';
 
@@ -120,149 +120,117 @@
 	</div>
 </section>
 
-<!-- Services: what we do -->
-<section id="services" class="scroll-mt-20 bg-white pt-14 pb-20 sm:pt-16 sm:pb-28 lg:scroll-mt-24">
-	<div class="page-container">
-		<div
-			class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_25rem]"
-		>
-			<div>
-				<SectionHeading title="What we do">
-					Drilling, servicing, and maintaining water wells for agricultural and residential
-					properties.
-				</SectionHeading>
-
-				<ul class="border-ink mt-10 grid gap-x-10 border-t-2 sm:grid-cols-2">
-					{#each services as service (service.title)}
-						<li class="border-b border-slate-300 py-6">
-							<h3 class="font-display text-ink text-[1.375rem] font-extrabold sm:text-2xl">
-								{service.title}
-							</h3>
-							<p class="mt-1.5 text-lg leading-relaxed text-slate-600">{service.description}</p>
-						</li>
-					{/each}
-				</ul>
-			</div>
-
-			<img
-				src="/img/crew_600.webp"
-				srcset="/img/crew_600.webp 600w, /img/crew_900.webp 900w"
-				sizes="(min-width: 80rem) 25rem, (min-width: 64rem) 21rem, 100vw"
-				alt="Three of the Travis Drilling crew working at the rig"
-				width="600"
-				height="800"
-				class="aspect-[4/3] w-full object-cover object-[50%_62%] lg:aspect-auto lg:h-full"
-				loading="lazy"
-			/>
-		</div>
-	</div>
-</section>
-
-<!-- Service area: where we work -->
-<section id="area" class="scroll-mt-20 bg-slate-100 lg:scroll-mt-24">
-	<div class="grid lg:grid-cols-2">
-		<img
-			src="/img/hilltop_rig_800.webp"
-			srcset="/img/hilltop_rig_800.webp 800w, /img/hilltop_rig.webp 1415w"
-			sizes="(min-width: 64rem) 50vw, 100vw"
-			alt="The Travis Drilling rig set up on a hilltop, seen from the air"
-			width="800"
-			height="735"
-			class="order-2 aspect-[4/3] w-full object-cover object-[50%_25%] lg:order-1 lg:aspect-auto lg:h-full"
-			loading="lazy"
-		/>
-
-		<div
-			class="order-1 px-5 py-16 sm:px-6 sm:py-20 lg:order-2 lg:max-w-2xl lg:px-12 lg:py-24 xl:px-16"
-		>
-			<SectionHeading title="Service area">
-				Based in Onoway. We work in these communities and nearby areas:
-			</SectionHeading>
-
-			<ul
-				class="text-ink mt-10 columns-2 gap-x-10 text-lg font-semibold sm:columns-3 lg:columns-2 2xl:columns-3"
-				aria-label="Towns served"
-			>
-				{#each serviceArea as town (town)}
-					<li class="flex break-inside-avoid items-center gap-3 py-1.5">
-						<span class="bg-brand h-1 w-3 shrink-0" aria-hidden="true"></span>
-						{town}
-					</li>
-				{/each}
-			</ul>
-			<p class="mt-8 text-lg text-slate-700">
-				Outside these towns? We cover the surrounding area too.
-				<a
-					href={phone.href}
-					class="text-brand-deep hover:text-ink font-bold whitespace-nowrap underline underline-offset-4"
-					>Call {phone.display}</a
-				> to check.
+<!-- The motto runs the page: each of its three lines opens one section,
+     in the owner's order. Eat Beef: who we are. -->
+<section
+	id="about"
+	class="scroll-mt-20 bg-white lg:scroll-mt-24 lg:border-t-[10px] lg:border-white"
+>
+	<MottoBand
+		line="Eat Beef"
+		photo="beef"
+		alt="Three of the Travis Drilling crew working at the rig under a clear sky"
+		tall={[11, 9, 17]}
+		wide={[24.5, 4, 9]}
+	/>
+	<div class="page-container py-16 sm:py-24">
+		<div class="grid gap-8 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-16">
+			<SectionHeading title="About Travis Drilling" />
+			<p class="text-ink max-w-3xl text-2xl leading-snug sm:text-3xl sm:leading-snug">
+				Travis Drilling is a locally owned and operated water well business based in Onoway,
+				Alberta. We drill new wells and look after existing ones for farms and homes across the
+				area.
 			</p>
 		</div>
 	</div>
 </section>
 
-<!-- About: who we are -->
-<section id="about" class="scroll-mt-20 bg-white py-20 sm:py-28 lg:scroll-mt-24">
-	<div class="page-container">
-		<div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+<!-- Burn Diesel: where we drive to -->
+<section id="area" class="scroll-mt-20 bg-white lg:scroll-mt-24">
+	<MottoBand
+		line="Burn Diesel"
+		photo="diesel"
+		alt="The drilling rig and trucks at a job site at sunset, headlights on"
+		tall={[6, 9]}
+		wide={[6, 4]}
+	/>
+	<div class="page-container py-16 sm:py-24">
+		<div class="grid gap-10 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-16">
+			<SectionHeading title="Service area">
+				Based in Onoway. We work in these communities and nearby areas:
+			</SectionHeading>
+
 			<div>
-				<SectionHeading title="About Travis Drilling" />
-				<p class="mt-6 text-lg leading-relaxed text-slate-700">
-					Travis Drilling is a locally owned and operated water well business based in Onoway,
-					Alberta. We drill new wells and look after existing ones for farms and homes across the
-					area.
+				<ul
+					class="text-ink font-display columns-2 gap-x-8 text-xl font-bold sm:columns-3 sm:text-2xl"
+					aria-label="Towns served"
+				>
+					{#each serviceArea as town (town)}
+						<li class="flex break-inside-avoid items-baseline gap-3 py-1.5">
+							<span class="bg-brand h-1 w-3 shrink-0 -translate-y-1.5" aria-hidden="true"></span>
+							{town}
+						</li>
+					{/each}
+				</ul>
+				<p class="mt-8 text-lg text-slate-700">
+					Outside these towns? We cover the surrounding area too.
+					<a
+						href={phone.href}
+						class="text-brand-deep hover:text-ink font-bold whitespace-nowrap underline underline-offset-4"
+						>Call {phone.display}</a
+					> to check.
 				</p>
 			</div>
-
-			<img
-				src="/img/treeline_800.webp"
-				srcset="/img/treeline_800.webp 800w, /img/treeline_1600.webp 1600w"
-				sizes="(min-width: 64rem) 50vw, 100vw"
-				alt="The Travis Drilling rig and trailer working beside a stand of poplars in winter"
-				width="800"
-				height="600"
-				class="aspect-[4/3] w-full object-cover"
-				loading="lazy"
-			/>
 		</div>
 	</div>
 </section>
 
-<!-- Motto: the lettering sits in the evening sky above the trucks -->
-<section class="bg-ink relative">
-	<img
-		src="/img/sunset_800.webp"
-		srcset="/img/sunset_800.webp 800w, /img/sunset_1600.webp 1600w"
-		sizes="100vw"
-		alt="The drilling rig and trucks at a job site at sunset"
-		width="800"
-		height="745"
-		class="aspect-[5/6] w-full object-cover object-[72%_50%] sm:aspect-[4/3] sm:object-center lg:aspect-[15/8] lg:object-[50%_36%]"
-		loading="lazy"
+<!-- Drill: what we do -->
+<section id="services" class="scroll-mt-20 bg-white lg:scroll-mt-24">
+	<MottoBand
+		line="Drill"
+		photo="drill"
+		alt="The Travis Drilling rig at work beside a stand of poplars in winter, seen from the air"
+		tall={[25.8, 9]}
+		wide={[26.1, 0.5]}
 	/>
-	<div
-		class="from-ink/45 absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b to-transparent"
-		aria-hidden="true"
-	></div>
-	<div class="page-container absolute inset-x-0 top-0 pt-7 sm:pt-10 lg:pt-[3.3vw]">
-		<Motto />
+	<div class="page-container py-16 sm:py-24">
+		<div class="grid gap-10 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-16">
+			<SectionHeading title="What we do">
+				Drilling, servicing, and maintaining water wells for agricultural and residential
+				properties.
+			</SectionHeading>
+
+			<ul class="border-ink grid gap-x-10 border-t-2 sm:grid-cols-2">
+				{#each services as service (service.title)}
+					<li class="border-b border-slate-300 py-6">
+						<h3 class="font-display text-ink text-[1.375rem] font-extrabold sm:text-2xl">
+							{service.title}
+						</h3>
+						<p class="mt-1.5 text-lg leading-relaxed text-slate-600">{service.description}</p>
+					</li>
+				{/each}
+			</ul>
+		</div>
 	</div>
 </section>
 
-<!-- Contact: the call -->
+<!-- Contact: the number, as big as it would be on a truck door -->
 <section id="contact" class="bg-ink py-20 sm:py-28">
 	<div class="page-container">
 		<SectionHeading title="Get an estimate" surface="dark">
 			Need a well drilled, a pump repaired, or your water tested? Give us a call.
 		</SectionHeading>
 
-		<div class="mt-10 flex flex-col items-start gap-5">
-			<CallButton class="w-full sm:w-auto" />
-			<p class="flex flex-wrap items-center gap-x-2 text-slate-300">
-				<span>Or email</span>
-				<CopyEmailButton {email} tone="dark" textClass="font-bold" />
-			</p>
-		</div>
+		<a
+			href={phone.href}
+			class="font-poster text-brand focus-visible:ring-offset-ink mt-8 inline-block rounded-md text-[20.5vw] leading-none whitespace-nowrap hover:text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:outline-none sm:text-[9rem] lg:text-[12rem]"
+		>
+			<span class="sr-only">Call </span>{phone.display}
+		</a>
+		<p class="mt-6 flex flex-wrap items-center gap-x-2 text-slate-300">
+			<span>Or email</span>
+			<CopyEmailButton {email} tone="dark" textClass="font-bold" />
+		</p>
 	</div>
 </section>
