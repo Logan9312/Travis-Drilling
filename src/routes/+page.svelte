@@ -151,7 +151,7 @@
 		line="Burn Diesel"
 		photo="diesel"
 		alt="The drilling rig and trucks at a job site at sunset, headlights on"
-		tall={[6, 9]}
+		tall={[6, 4.5]}
 		wide={[6, 4]}
 	/>
 	<div class="page-container py-16 sm:py-24">
