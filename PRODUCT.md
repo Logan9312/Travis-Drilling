@@ -18,10 +18,12 @@ Local and personal. Family-owned, neighborly, rooted in the Onoway area and prou
 
 ## Anti-references
 
-- **Slogans and marketing hooks.** No "empowering your water future", no taglines, no hero copy that sells a feeling. This is the hardest constraint: every line of copy must convey a real fact (a service, an area, a way to reach them), never a pitch.
+- **Slogans and marketing hooks.** No "empowering your water future", no invented taglines, no hero copy that sells a feeling. This is the hardest constraint: every line of copy must convey a real fact (a service, an area, a way to reach them), never a pitch. The one exception is the company's own motto, supplied by the owner (see Scope Decisions).
+- **AI-sounding copy.** The owner does not want AI jargon or marketing filler. Do not add or reword any visible copy without the owner's permission; use only wording the owner has supplied or approved.
 - **The generic blue-and-white contractor template.** The interchangeable local-business site with stock handshake photos and a "Why Choose Us" grid of identical icon cards.
 - **Corporate oil & gas energy.** Cold, faceless big-industry branding. This is a small local water-well crew, not an oilfield major.
-- **Trendy startup / SaaS / agency aesthetics.** Gradient-heavy, glassy, techy, or built on oversized type, scroll effects, and dark mode. Wrong register for a drilling business; the owner has rejected designs for reading this way.
+- **Trendy startup / SaaS aesthetics.** Gradient-heavy, glassy, techy. Wrong register for a drilling business. The owner has rejected redesigns for looking like tech websites, and also a themed "farm" look (cream paper, slab serif, sign panels, framed photos) for looking fake.
+- **Looking like everyone else.** Other drillers' sites are fine, but this one should have its own style, taken from things only this company has: its logo, its motto, its red trucks and its own photos.
 
 ## Design Principles
 
@@ -38,10 +40,11 @@ Target WCAG 2.1 AA. Body text and the phone CTA must meet contrast minimums agai
 
 ## Scope Decisions
 
-- **Imagery:** Real job-site photos supplied by the owner (rig, trucks, crew) are used in every section; originals are in `static/img/originals/`. No glossy stock — real site/equipment photos are the look.
+- **Motto:** "Eat Beef / Burn Diesel / Drill", three lines, exactly as the owner gave it. The crew like farm life and the motto says so; it is the only slogan on the site.
+- **Imagery:** Real job-site photos supplied by the owner. The five originals are kept in `static/img/originals/`; the crops the pages use sit in `static/img/`. No glossy stock — real site/equipment photos are the look.
 - **About:** Lives as the "About" section on Home (`/About` redirects there). Keep it short and factual — who runs it, how long, the service area, what they do. No origin-story fluff. It becomes its own page again only once owner-confirmed facts outgrow a section.
 - **Contact:** Phone and email only. No inquiry form, no backend. The phone call is the conversion. Tapping the email copies it rather than opening a mail app.
-- **Visual direction:** It should feel like a local, farm-country family business (owner's direction), not a tech or agency site. Not modeled on competitor sites; competitor research is for content gaps only (what services/info a water-well visitor expects), not aesthetic.
+- **Visual direction:** Not modeled on competitor sites. Competitor research is for content gaps only (what services/info a water-well visitor expects), not aesthetic.
 - **Services to showcase (confirmed real):** well drilling; well servicing & repair; pump installation & repair; water testing; well abandonment & shocking/disinfection; backhoe & trenching. (Free on-site consultation is also a real service but is currently not shown on the site.)
 - **Service area:** List the specific towns covered, followed by "and nearby areas." (Final town list to be confirmed by the owner; never claim a town that isn't actually served.)
 - **Brand color:** Deep Sky Blue `#00bfff` is fixed — it's the logo color (logo is black + `#00bfff`). Never change it. The supporting palette (logo black / deep ink, clean neutrals) is built around it; differentiation from generic contractor sites comes from type, spacing, restraint, and real photos, not from altering the blue.

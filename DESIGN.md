@@ -4,11 +4,11 @@ Visual system for the Travis Drilling site. See [PRODUCT.md](PRODUCT.md) for str
 
 ## Principles
 
-- **It should feel like a local, farm-country family business.** The reference points are the sign at the end of a lane, the lettering on a truck door, the card pinned up at the co-op, and photos on an office wall. Not a tech company, not an agency portfolio: no oversized type, no scroll effects, no dark mode, no clever concepts.
-- **Identity is the logo: black + Deep Sky Blue**, warmed up with prairie neutrals taken from the job-site photos (snow, straw, wheat, soil).
-- **Plainspoken, not promotional.** No slogans, no marketing eyebrows. Headings are short and literal ("What we do", "Service area", "Get an estimate").
+- **Identity is the logo: black + Deep Sky Blue.** The whole palette is built from the two colors already in the logo. Differentiation from generic contractor sites comes from type, spacing, restraint, and real photos, not from new colors.
+- **Its own style comes from the logo.** The logo is heavy black capitals with blue bars above and beside the lettering. The site repeats that and nothing else: heavy Archivo capitals for the motto, blue bars as rules and list markers. No borrowed themes (no startup look, no "rustic farm" props).
+- **Plainspoken, not promotional.** No invented slogans, no marketing eyebrows, no decorative flourish. Headings are short and literal ("What we do", "Service area", "Get an estimate"). The owner's motto is the one slogan.
+- **The photos do the showing.** Square corners, no frames, no filters, no text over the trucks.
 - **Legible first.** Built for older / rural visitors on phones with weak signal.
-- **A real photo in every section.** The crew, the trucks, and the rig are the proof that this is a real local outfit.
 
 ## Information architecture
 
@@ -28,61 +28,58 @@ Each concept has one owner, ordered by what visitors come for:
 
 ## Color
 
-Tokens are defined in `src/app.css` under `@theme`.
+OKLCH-friendly hex tokens, defined in `src/app.css` under `@theme`.
 
-| Token                | Value              | Role                                                                                       |
-| -------------------- | ------------------ | ------------------------------------------------------------------------------------------ |
-| `--color-brand`      | `#00bfff`          | Logo blue. The call button, heading rules, the sign's pinstripe. **Fixed — never change.** |
-| `--color-brand-deep` | `#0077a3`          | Accessible blue for text/links on white and snow (≥4.5:1). Not on straw.                   |
-| `--color-ink`        | `#231c15`          | Warm soil black. Headings, sign borders, footer.                                           |
-| `--color-snow`       | `#fbf8f2`          | Page background.                                                                           |
-| `--color-straw`      | `#f1e7cf`          | Alternate section band (Service area, Get an estimate).                                    |
-| `--color-wheat`      | `#c79a4b`          | Dividers and list markers. Decoration only, never text.                                    |
-| neutrals             | Tailwind `stone-*` | Body text (`stone-700/800`), borders (`stone-200/300`). Warm greys, never `slate-*`.       |
+| Token                | Value              | Role                                                                                  |
+| -------------------- | ------------------ | ------------------------------------------------------------------------------------- |
+| `--color-brand`      | `#00bfff`          | Logo blue. Fills, icons on dark, the call-to-action button. **Fixed — never change.** |
+| `--color-brand-deep` | `#0077a3`          | Accessible blue for text/links/icons on light surfaces (≥4.5:1 on white).             |
+| `--color-ink`        | `#0b1117`          | Logo black. Dark sections (hero, contact, footer), headings.                          |
+| neutrals             | Tailwind `slate-*` | Body text (`slate-600/700`), surfaces (`white`, `slate-50`), borders (`slate-200`).   |
 
 Contrast rules that must hold:
 
-- The call button is `bg-brand` + **`text-ink`**. White on `#00bfff` fails contrast — never use it.
-- Blue _text_ uses `brand-deep`, and only on white or snow. On straw, links are `text-ink` with a blue underline.
+- The call button is `bg-brand` + **`text-ink`** (black on Deep Sky Blue). White on `#00bfff` fails contrast — never use it.
+- Blue _text_ on a light surface uses `brand-deep`, not `brand`.
+
+Strategy: **restrained** — white/`slate-50` surfaces alternating with `ink` bands, blue used as a deliberate accent (one underline rule per section heading, icons, the CTA).
 
 ## Typography
 
-Self-hosted in `static/fonts/`, declared in `src/app.css`.
+Loaded via Google Fonts in `src/app.html`.
 
-- **Display — Besley** (`--font-display`), a Clarendon, variable weight 400–900. All headings, at 700 (800 for the name on the hero sign). Clarendons are the face of farm gate signs, truck doors, and small-town storefronts, which is the feeling the site is after.
-- **Body — Atkinson Hyperlegible** (`--font-sans`), 400/700. Chosen for legibility (older / rural / low-signal readers).
+- **Display — Archivo** (`--font-display`), weights 400–900. All headings. Sturdy industrial grotesque; steel-stamped / signage feel. Headings use `letter-spacing: -0.02em` and `text-wrap: balance`.
+- **Body — Atkinson Hyperlegible** (`--font-sans`), 400/700 + italics. Chosen for legibility (older / rural / low-signal readers); doubles as the accessibility commitment.
 
-Hierarchy: `text-3xl sm:text-[2.5rem]` for section headings, `text-4xl` to `text-6xl` for the name. Nothing larger: oversized type reads as a tech or agency site. Body at `text-lg` with relaxed leading.
+Hierarchy: fluid heading sizes via Tailwind responsive steps (`text-3xl sm:text-4xl` for sections, up to `text-5xl/7xl/8xl` for the hero h1). Body at `text-lg` with relaxed leading.
 
 ## Layout
 
-- Container: the `page-container` utility in `app.css` (`max-w-7xl`, `px-5 sm:px-6 lg:px-8`) for nav, sections, and footer so left edges line up.
-- Section rhythm: `py-20 sm:py-28`, alternating `snow` and `straw` bands, ending in the `ink` footer with a blue top edge.
-- **The sign** (`sign` utility in `app.css`): a white board with a soil-black edge and a blue pinstripe. It carries the name and the call button over the hero photo, "Get an estimate" at the bottom of Home, and the contact details on `/Contact`. Use it only for those: it is the place the phone number lives, not a general card.
-- **Prints** (`print` utility): every photo outside the hero sits in a white border with a soft shadow, like a print on an office wall. Photos are never tilted, masked, or overlaid with text.
-- Home sections after the hero are plain two-column rows, words on one side and a print on the other, stacking on phones with the words first.
-- Each section heading gets a short blue rule (`h-1.5 w-16 bg-brand`). Use `SectionHeading.svelte`. Sections are left-aligned; only the hero sign is centered, as a sign would be.
-- **Services are a plain list** — a blue water drop, the service name, one factual line — in two columns with dashed wheat dividers. No icon set, no cards.
-- Service area is a plain multi-column town list (Onoway first, then alphabetical) followed by one line with a call link for towns not listed.
-- **Corner radius:** buttons and labels use `rounded-md` (6px); the sign is slightly rounder (10px). Prints and rules are square.
+- Container: the `page-container` utility in `app.css` (`max-w-7xl`, `px-5 sm:px-6 lg:px-8`) for nav, sections, and footer so left edges line up. Hero copy narrows to `max-w-3xl`.
+- Section rhythm: `py-20 sm:py-28`, alternating `white` / `slate-50` / `ink` backgrounds.
+- Each section heading gets a short blue underline rule (`h-1 w-14 bg-brand`) instead of an uppercase eyebrow. Use `SectionHeading.svelte`; all sections are left-aligned.
+- **Hero:** on desktop the sunrise photo fills the section and the name, one-line description and call button sit in the sky above the trucks, with only the sky darkened. Below `lg` the photo stands alone and the same text follows on an `ink` panel, so nothing covers the trucks.
+- **Services are a plain list, not a card grid** — title + one factual line, two columns under a 2px `ink` rule with hairline dividers, beside the crew photo. No icons: rows of line icons read as a software site.
+- Service area is a plain multi-column town list (Onoway first, then alphabetical) with a short blue bar before each town, followed by one line with a call link for towns not listed. The hilltop photo fills the other half of the section on desktop.
+- **Motto lockup (`Motto.svelte`):** "Eat Beef / Burn Diesel / Drill" in Archivo 900 capitals, a blue bar across the top and a blue bar running out from "Drill", the way the logo is built. It appears once on the page.
+- **Corner radius:** a small, consistent radius softens the hard industrial edges without going soft/pill. Buttons and labels use `rounded-md` (6px). The square section underline rules (`h-1 w-14 bg-brand`) and full-bleed image blocks stay sharp.
 
 ## Imagery
 
-- Full-size originals of owner-supplied photos are kept in `static/img/originals/`. Web-sized `.webp` crops made from them sit in `static/img/`; pages only ever load the crops.
-- Where each photo is used: frost sunrise (Home hero, Contact), crew at the mast (What we do), hilltop (Service area, cropped to leave out another company's pickup), treeline with the lettered truck (About), sunset (Get an estimate).
-- The hero photo is shown clear, with no scrim and no text on it. The sign overlaps only the snow at its bottom edge.
-- Alt text describes the real scene ("Travis Drilling's rig and trucks on a frosted field at sunrise").
+- Owner-supplied job-site photos: originals in `static/img/originals/`, web crops in `static/img/`. Home uses one per section: frost sunrise (hero), crew at the rig (services), hilltop from the air (service area), rig by the poplars with the company name on its side (about), sunset (contact).
+- Alt text describes the real scene in plain words.
+- New photos from the owner: add the original, make a crop, swap the `src`.
 
 ## Motion
 
-- None beyond hover and focus states and the pressed state of the call button. No entrance animations, no scroll effects.
-- `prefers-reduced-motion: reduce` is honored globally in `app.css`.
+- One orchestrated hero load: h1 → paragraph → buttons rise/fade in via the `.rise` keyframe (staggered `animation-delay`). No fade-on-scroll on every section.
+- `prefers-reduced-motion: reduce` is honored globally in `app.css` (animations collapse to instant, smooth-scroll off).
 
 ## Components
 
 - `src/lib/site.ts` — phone, email, location, nav links, canonical paths. The only place they are written.
-- `src/lib/Navbar.svelte` — a solid white bar pinned on every page, with the logo at a readable size. Marks the current page (Contact) or the Home section being read. The phone header always shows the call button next to the menu.
-- `src/lib/CallButton.svelte` — the one call-to-action: logo blue with ink text and a darker bottom edge so it reads as a button you press, `sm` (header) and `lg` (page) sizes.
+- `src/lib/Navbar.svelte` — pinned on every page. Transparent over the Home hero (white logo) until the visitor scrolls or opens the menu, then solid white. Marks the current page (Contact) or the Home section being read. The phone header always shows the call button next to the menu.
+- `src/lib/CallButton.svelte` — the one call-to-action: logo blue with ink text, `sm` (header) and `lg` (page) sizes.
 - `src/lib/CopyEmailButton.svelte` — tapping the address copies it (owner's choice over mailto). A visible "Copy" label turns into "Copied" in place; screen readers get a status message.
 - `src/lib/SectionHeading.svelte` — heading + blue rule + optional lead.
-- `src/lib/Footer.svelte` — `ink` background with a blue top edge, brand-blue contact icons, three columns (brand / contact / pages, same list as the nav).
+- `src/lib/Footer.svelte` — `ink` background, brand-blue contact icons, three columns (brand / contact / pages, same list as the nav).
