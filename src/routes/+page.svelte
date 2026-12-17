@@ -4,55 +4,8 @@
 	import CopyEmailButton from '$lib/CopyEmailButton.svelte';
 	import MottoBand from '$lib/MottoBand.svelte';
 	import SectionHeading from '$lib/SectionHeading.svelte';
+	import { services, serviceArea } from '$lib/content';
 	import { email, phone } from '$lib/site';
-
-	const services = [
-		{
-			title: 'Water Well Drilling',
-			description: 'New water wells drilled for agricultural and residential properties.'
-		},
-		{
-			title: 'Servicing & Repair',
-			description:
-				'Service and repair on existing wells, with a range of replacement parts on hand.'
-		},
-		{
-			title: 'Pump Installation & Repair',
-			description: 'Supply, installation, and repair of well pumps.'
-		},
-		{
-			title: 'Water & Well Testing',
-			description: 'Testing to check your well water and flow.'
-		},
-		{
-			title: 'Abandonment & Shocking',
-			description:
-				'Decommissioning of unproductive wells, plus shocking and disinfection to keep a well healthy.'
-		},
-		{
-			title: 'Backhoe & Trenching',
-			description: 'Trenching and the installation or repair of underground water lines.'
-		}
-	];
-
-	// Home base first, then alphabetical so visitors can find their town.
-	const serviceArea = [
-		'Onoway',
-		'Alberta Beach',
-		'Barrhead',
-		'Cherhill',
-		'Darwell',
-		'Glenevis',
-		'Gunn',
-		'Lac Ste. Anne',
-		'Mayerthorpe',
-		'Morinville',
-		'Rochfort Bridge',
-		'Sangudo',
-		'Spruce Grove',
-		'Stony Plain',
-		'Westlock'
-	];
 </script>
 
 <svelte:head>
