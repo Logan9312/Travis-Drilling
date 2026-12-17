@@ -1,22 +1,22 @@
 <script lang="ts">
-	// The owner's motto, built the way the logo is built: a blue bar across the
-	// top, heavy stacked capitals, and a blue bar running out from the last line.
-	// Size comes from the font-size the caller sets; every measure here is in em.
-	let { surface = 'light', class: className = '' }: { surface?: 'light' | 'dark'; class?: string } =
-		$props();
+	// The owner's motto. It has its own lettering, separate from the site's
+	// heading face, the way a motto on a tailgate or a crew shirt would.
+	// TEMPORARY: three faces to choose from; keep one and delete the rest.
+	const face = 'gothic' as 'gothic' | 'stencil' | 'slab';
+
+	const faces = {
+		gothic:
+			"font-['League_Gothic'] text-[4.6rem] leading-[0.9] tracking-[0.01em] sm:text-[5.5rem] lg:text-[9.4vw]",
+		stencil:
+			"font-['Big_Shoulders_Stencil'] font-extrabold text-[3.3rem] leading-[0.9] sm:text-[4.75rem] lg:text-[8.1vw]",
+		slab: "font-['Alfa_Slab_One'] text-[2.15rem] leading-[1.02] sm:text-[3rem] lg:text-[5.2vw]"
+	};
+
+	let { class: className = '' }: { class?: string } = $props();
 </script>
 
-<p
-	class="font-display inline-grid leading-[0.94] font-black tracking-[-0.01em] uppercase {surface ===
-	'dark'
-		? 'text-white'
-		: 'text-ink'} {className}"
->
-	<span class="bg-brand mb-[0.24em] block h-[0.12em]" aria-hidden="true"></span>
+<p class="text-white uppercase {faces[face]} {className}">
 	<span class="block">Eat Beef</span>
 	<span class="block">Burn Diesel</span>
-	<span class="flex items-center gap-[0.24em]">
-		Drill
-		<span class="bg-brand h-[0.12em] flex-1" aria-hidden="true"></span>
-	</span>
+	<span class="block">Drill</span>
 </p>

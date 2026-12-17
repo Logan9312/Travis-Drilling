@@ -5,9 +5,10 @@ Visual system for the Travis Drilling site. See [PRODUCT.md](PRODUCT.md) for str
 ## Principles
 
 - **Identity is the logo: black + Deep Sky Blue.** The whole palette is built from the two colors already in the logo. Differentiation from generic contractor sites comes from type, spacing, restraint, and real photos, not from new colors.
-- **Its own style comes from the logo.** The logo is heavy black capitals with blue bars above and beside the lettering. The site repeats that and nothing else: heavy Archivo capitals for the motto, blue bars as rules and list markers. No borrowed themes (no startup look, no "rustic farm" props).
+- **Its own style comes from the logo.** The logo is heavy black capitals with blue bars above and beside the lettering. The site repeats that: heavy Archivo headings, blue bars as rules and list markers. No borrowed themes (no startup look, no "rustic farm" props).
 - **Plainspoken, not promotional.** No invented slogans, no marketing eyebrows, no decorative flourish. Headings are short and literal ("What we do", "Service area", "Get an estimate"). The owner's motto is the one slogan.
 - **The photos do the showing.** Square corners, no frames, no filters, no text over the trucks.
+- **Life comes from real things, not effects.** The owner found a plainer version flat but does not want it made "artificially better". Add interest with bigger photos, the motto, and contrast in size and tone; not with shadows, gradients for show, animation or decoration.
 - **Legible first.** Built for older / rural visitors on phones with weak signal.
 
 ## Information architecture
@@ -61,12 +62,12 @@ Hierarchy: fluid heading sizes via Tailwind responsive steps (`text-3xl sm:text-
 - **Hero:** on desktop the sunrise photo fills the section and the name, one-line description and call button sit in the sky above the trucks, with only the sky darkened. Below `lg` the photo stands alone and the same text follows on an `ink` panel, so nothing covers the trucks.
 - **Services are a plain list, not a card grid** — title + one factual line, two columns under a 2px `ink` rule with hairline dividers, beside the crew photo. No icons: rows of line icons read as a software site.
 - Service area is a plain multi-column town list (Onoway first, then alphabetical) with a short blue bar before each town, followed by one line with a call link for towns not listed. The hilltop photo fills the other half of the section on desktop.
-- **Motto lockup (`Motto.svelte`):** "Eat Beef / Burn Diesel / Drill" in Archivo 900 capitals, a blue bar across the top and a blue bar running out from "Drill", the way the logo is built. It appears once on the page.
+- **Motto (`Motto.svelte`):** "Eat Beef / Burn Diesel / Drill" in white capitals in the evening sky of the sunset photo, full width, between About and the contact band. It has its own lettering, deliberately not the heading face: the owner found it odd when the motto matched the site font. Three candidate faces are in the component until the owner picks one. It appears once on the page.
 - **Corner radius:** a small, consistent radius softens the hard industrial edges without going soft/pill. Buttons and labels use `rounded-md` (6px). The square section underline rules (`h-1 w-14 bg-brand`) and full-bleed image blocks stay sharp.
 
 ## Imagery
 
-- Owner-supplied job-site photos: originals in `static/img/originals/`, web crops in `static/img/`. Home uses one per section: frost sunrise (hero), crew at the rig (services), hilltop from the air (service area), rig by the poplars with the company name on its side (about), sunset (contact).
+- Owner-supplied job-site photos: originals in `static/img/originals/`, web crops in `static/img/`. Home uses one per section: frost sunrise (hero), crew at the rig (services), hilltop from the air (service area), rig by the poplars with the company name on its side (about), sunset (motto band).
 - Alt text describes the real scene in plain words.
 - New photos from the owner: add the original, make a crop, swap the `src`.
 

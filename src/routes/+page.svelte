@@ -6,10 +6,6 @@
 	import SectionHeading from '$lib/SectionHeading.svelte';
 	import { email, phone } from '$lib/site';
 
-	// Where the motto sits: 'top' (its own band under the hero), 'about'
-	// (with the About text), or 'footer' (handled in Footer.svelte).
-	const mottoPlacement = 'about' as 'top' | 'about' | 'footer';
-
 	const services = [
 		{
 			title: 'Water Well Drilling',
@@ -85,13 +81,20 @@
 			class="aspect-[4/3] w-full object-cover sm:aspect-[16/9] sm:object-[50%_70%] lg:aspect-auto lg:h-full lg:object-top"
 		/>
 	</picture>
+	<!-- Below desktop the snow at the foot of the photo fades into the name panel -->
+	<div
+		class="to-ink absolute inset-x-0 top-[calc(75vw-5rem)] h-20 bg-gradient-to-b from-transparent sm:top-[calc(56.25vw-7rem)] sm:h-28 lg:hidden"
+		aria-hidden="true"
+	></div>
 	<!-- Darkens the sky behind the header and the name; the trucks stay clear -->
 	<div
 		class="from-ink/70 absolute inset-x-0 top-0 h-28 bg-gradient-to-b to-transparent lg:via-ink/40 lg:h-[62%]"
 		aria-hidden="true"
 	></div>
 
-	<div class="page-container relative z-10 pt-8 pb-12 sm:pt-10 sm:pb-14 lg:pt-32 lg:pb-16">
+	<div
+		class="page-container relative z-10 -mt-7 pb-12 sm:-mt-10 sm:pb-14 lg:mt-0 lg:pt-32 lg:pb-16"
+	>
 		<h1
 			class="font-display text-5xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl lg:[text-shadow:0_1px_2px_rgb(11_17_23_/_0.6),0_4px_18px_rgb(11_17_23_/_0.4)] xl:text-[5.25rem]"
 		>
@@ -117,15 +120,6 @@
 	</div>
 </section>
 
-{#if mottoPlacement === 'top'}
-	<!-- Motto: straight under the photo, like the lettering on a tailgate -->
-	<section class="bg-ink border-t border-white/10 py-12 sm:py-16">
-		<div class="page-container">
-			<Motto surface="dark" class="text-[11.5vw] sm:text-7xl lg:text-8xl" />
-		</div>
-	</section>
-{/if}
-
 <!-- Services: what we do -->
 <section id="services" class="scroll-mt-20 bg-white pt-14 pb-20 sm:pt-16 sm:pb-28 lg:scroll-mt-24">
 	<div class="page-container">
@@ -141,8 +135,10 @@
 				<ul class="border-ink mt-10 grid gap-x-10 border-t-2 sm:grid-cols-2">
 					{#each services as service (service.title)}
 						<li class="border-b border-slate-300 py-6">
-							<h3 class="font-display text-ink text-xl font-bold">{service.title}</h3>
-							<p class="mt-1.5 leading-relaxed text-slate-600">{service.description}</p>
+							<h3 class="font-display text-ink text-[1.375rem] font-extrabold sm:text-2xl">
+								{service.title}
+							</h3>
+							<p class="mt-1.5 text-lg leading-relaxed text-slate-600">{service.description}</p>
 						</li>
 					{/each}
 				</ul>
@@ -217,9 +213,6 @@
 					Alberta. We drill new wells and look after existing ones for farms and homes across the
 					area.
 				</p>
-				{#if mottoPlacement === 'about'}
-					<Motto class="mt-12 text-[11.5vw] sm:text-6xl xl:text-7xl" />
-				{/if}
 			</div>
 
 			<img
@@ -236,34 +229,40 @@
 	</div>
 </section>
 
+<!-- Motto: the lettering sits in the evening sky above the trucks -->
+<section class="bg-ink relative">
+	<img
+		src="/img/sunset_800.webp"
+		srcset="/img/sunset_800.webp 800w, /img/sunset_1600.webp 1600w"
+		sizes="100vw"
+		alt="The drilling rig and trucks at a job site at sunset"
+		width="800"
+		height="745"
+		class="aspect-[5/6] w-full object-cover object-[72%_50%] sm:aspect-[4/3] sm:object-center lg:aspect-[15/8] lg:object-[50%_36%]"
+		loading="lazy"
+	/>
+	<div
+		class="from-ink/45 absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b to-transparent"
+		aria-hidden="true"
+	></div>
+	<div class="page-container absolute inset-x-0 top-0 pt-7 sm:pt-10 lg:pt-[3.3vw]">
+		<Motto />
+	</div>
+</section>
+
 <!-- Contact: the call -->
-<section id="contact" class="bg-ink">
-	<div class="grid lg:grid-cols-2">
-		<div class="px-5 py-20 sm:px-6 sm:py-24 lg:pr-12 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
-			<div>
-				<SectionHeading title="Get an estimate" surface="dark">
-					Need a well drilled, a pump repaired, or your water tested? Give us a call.
-				</SectionHeading>
+<section id="contact" class="bg-ink py-20 sm:py-28">
+	<div class="page-container">
+		<SectionHeading title="Get an estimate" surface="dark">
+			Need a well drilled, a pump repaired, or your water tested? Give us a call.
+		</SectionHeading>
 
-				<div class="mt-10 flex flex-col items-start gap-5">
-					<CallButton class="w-full sm:w-auto" />
-					<p class="flex flex-wrap items-center gap-x-2 text-slate-300">
-						<span>Or email</span>
-						<CopyEmailButton {email} tone="dark" textClass="font-bold" />
-					</p>
-				</div>
-			</div>
+		<div class="mt-10 flex flex-col items-start gap-5">
+			<CallButton class="w-full sm:w-auto" />
+			<p class="flex flex-wrap items-center gap-x-2 text-slate-300">
+				<span>Or email</span>
+				<CopyEmailButton {email} tone="dark" textClass="font-bold" />
+			</p>
 		</div>
-
-		<img
-			src="/img/sunset_800.webp"
-			srcset="/img/sunset_800.webp 800w, /img/sunset_1600.webp 1600w"
-			sizes="(min-width: 64rem) 50vw, 100vw"
-			alt="The drilling rig at a job site at sunset"
-			width="800"
-			height="745"
-			class="aspect-[4/3] w-full object-cover object-[50%_60%] lg:aspect-auto lg:h-full lg:max-h-[34rem]"
-			loading="lazy"
-		/>
 	</div>
 </section>

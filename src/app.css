@@ -10,6 +10,31 @@
 	src: url('/fonts/archivo-latin-wght-normal.woff2') format('woff2');
 }
 
+/* Motto lettering. TEMPORARY: three candidates; keep the one the owner picks. */
+@font-face {
+	font-family: 'League Gothic';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/league-gothic-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Big Shoulders Stencil';
+	font-style: normal;
+	font-weight: 800;
+	font-display: swap;
+	src: url('/fonts/big-shoulders-stencil-latin-800-normal.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Alfa Slab One';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/alfa-slab-one-latin-400-normal.woff2') format('woff2');
+}
+
 @font-face {
 	font-family: 'Atkinson Hyperlegible';
 	font-style: normal;
