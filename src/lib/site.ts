@@ -2,9 +2,14 @@
 // bar, the last line of each page, and the pages themselves all read from here
 // so they cannot drift apart.
 
+const areaCode = '780';
+const localNumber = '974-3184';
+
 export const phone = {
-	display: '(780) 974-3184',
-	href: 'tel:780-974-3184'
+	areaCode,
+	localNumber,
+	display: `(${areaCode}) ${localNumber}`,
+	href: `tel:${areaCode}-${localNumber}`
 };
 
 export const email = 'travisdrillingltd@gmail.com';
