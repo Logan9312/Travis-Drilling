@@ -9,7 +9,7 @@
 		cue = 'line'
 	}: {
 		size?: 'header' | 'big';
-		/** How it shows it can be pressed: a rule under the number, or a plate around it. */
+		/** The large call block uses an outline on wide screens. */
 		cue?: 'line' | 'plate';
 		/** Colour of the ground it sits on. */
 		tone?: 'light' | 'dark';
@@ -50,13 +50,15 @@
 	.line:hover span {
 		text-decoration-thickness: 0.1em;
 	}
-	.plate {
-		padding: 0.12em 0.7em 0.14em;
-		border: 0.07em solid currentColor;
-		border-radius: 0.18em;
-	}
-	.plate:hover {
-		background: #ffffff1f;
+	@media (min-width: 54.01rem) {
+		.plate {
+			padding: 0.12em 0.7em 0.14em;
+			border: 0.07em solid currentColor;
+			border-radius: 0.18em;
+		}
+		.plate:hover {
+			background: #ffffff1f;
+		}
 	}
 	.phone:focus-visible {
 		outline: 3px solid var(--color-brand);
@@ -75,6 +77,13 @@
 	}
 
 	@media (max-width: 54rem) {
+		.big {
+			gap: 0.33em;
+			font-size: clamp(2.125rem, 10.5vw, 3rem);
+		}
+		.big:hover span {
+			text-decoration: underline;
+		}
 		.header {
 			font-size: clamp(1.3rem, 5.9vw, 1.6rem);
 		}

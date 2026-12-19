@@ -109,6 +109,9 @@
 			flex: 1 0 auto;
 		}
 
+		.words > :global(.phone) {
+			margin-block: 0.46em 0.25em;
+		}
 		/* On a phone the same dusk runs down behind the words into the photo's sky. */
 		.dusk {
 			background: linear-gradient(

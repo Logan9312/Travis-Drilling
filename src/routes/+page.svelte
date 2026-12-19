@@ -495,12 +495,32 @@
 		.skyphoto::before {
 			display: none;
 		}
-		/* This sky is too blue to fade into white, so the photo keeps a clean edge. */
+		/* Carry the frost photo's sky up behind the copy. The mast starts 12vw
+		   into the photo, so the white ends just above it. */
+		.sky-about {
+			--overlap: 11vw;
+			background: linear-gradient(to right, #8aa7c9, #557fae, #31649a);
+		}
+		.sky-about .skytext {
+			width: 100%;
+			padding: clamp(2.5rem, 11vw, 4rem) 6% calc(1.8rem + var(--overlap));
+			background:
+				linear-gradient(white, #ffffffad calc(100% - 8.5rem), transparent),
+				radial-gradient(ellipse 110% 100% at top left, white, #ffffff99 74%, transparent);
+		}
+		.about h2 {
+			font-size: clamp(1.4375rem, 7.2vw, 2.07rem);
+			margin-bottom: 0.55em;
+		}
+		.about p {
+			font-size: 1.18rem;
+			line-height: 1.48;
+		}
 		.sky-about .skyphoto {
-			margin-top: 1.5rem;
+			margin-top: calc(-1 * var(--overlap));
 		}
 		.sky-about .photo {
-			mask-image: none;
+			mask-image: linear-gradient(transparent, black 6%);
 		}
 		.sky-area .photo {
 			aspect-ratio: 1.42;
