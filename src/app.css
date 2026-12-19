@@ -80,6 +80,19 @@
 		-webkit-text-size-adjust: 100%;
 	}
 
+	/* Reserve the same space for the fixed header and for anchor navigation. */
+	@media (max-width: 54rem) {
+		html {
+			--mobile-header-height: 4rem;
+			scroll-padding-top: var(--mobile-header-height);
+		}
+	}
+	@media (width < 40rem) {
+		html {
+			--mobile-header-height: 6.5rem;
+		}
+	}
+
 	body {
 		font-family: var(--font-sans);
 		color: var(--color-slate-700);

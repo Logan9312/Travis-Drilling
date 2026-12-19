@@ -1,10 +1,12 @@
 <script lang="ts">
+	import { MediaQuery } from 'svelte/reactivity';
 	import { page } from '$app/state';
 	import CallBar from '$lib/CallBar.svelte';
 	import SignOff from '$lib/SignOff.svelte';
 	import '../app.css';
 	let { children } = $props();
 
+	const desktop = new MediaQuery('(width > 54rem)');
 	const canonical = $derived(`https://www.travisdrilling.ca${page.url.pathname}`);
 </script>
 
@@ -118,7 +120,7 @@
 		}
 	</script>
 
-	<CallBar />
+	{#if desktop.current}<CallBar />{/if}
 
 	<main class="flex grow flex-col">
 		{@render children()}

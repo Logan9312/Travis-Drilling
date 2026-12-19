@@ -3,8 +3,7 @@
 	import PhoneLink from '$lib/PhoneLink.svelte';
 	import { navItems } from '$lib/site';
 
-	// Logo, links and phone number. It has no bar of its own: it sits in the sky
-	// of whatever photo opens the page.
+	// Match the opening photo, including when the header stays pinned on mobile.
 	let { tone = 'light' }: { tone?: 'light' | 'dark' } = $props();
 </script>
 
@@ -77,18 +76,43 @@
 
 	@media (max-width: 54rem) {
 		header {
-			flex-wrap: wrap;
-			width: 90%;
-			padding-top: 1.1813rem;
+			position: fixed;
+			inset: 0 0 auto;
+			width: 100%;
+			height: var(--mobile-header-height);
+			padding: 0 5%;
+			background: white;
+			box-shadow: 0 1px 0 #0b11171f;
+		}
+		header.dark {
+			background: var(--color-ink);
+			box-shadow: 0 1px 0 #ffffff26;
 		}
 		.logo {
-			width: clamp(6.525rem, 31vw, 9.5625rem);
+			width: auto;
+		}
+		.logo img {
+			width: auto;
+			height: 3rem;
+		}
+		nav {
+			gap: 2vw;
+		}
+		nav a {
+			font-size: clamp(0.8325rem, 2.1vw, 1rem);
+		}
+	}
+	@media (width < 40rem) {
+		header {
+			flex-wrap: wrap;
+			padding-top: 0.625rem;
 		}
 		nav {
 			order: 2;
-			gap: 3.8vw;
+			justify-content: space-between;
 			width: 100%;
-			margin-top: 0.6188rem;
+			max-width: 26rem;
+			margin-inline: auto;
 		}
 		nav a {
 			font-size: clamp(0.8325rem, 3.78vw, 1.125rem);

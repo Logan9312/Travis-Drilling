@@ -231,11 +231,11 @@
 		color: var(--deep);
 		margin: 0 0 0.28em;
 	}
-	/* A header link lands its section flush under the slim bar; the section's own
-	   top space gives the heading air. */
-	.sky,
-	section {
-		scroll-margin-top: 4.5rem;
+	@media (width > 54rem) {
+		.sky,
+		section {
+			scroll-margin-top: 4.5rem;
+		}
 	}
 	.wrap {
 		width: min(88%, 72rem);
@@ -454,10 +454,6 @@
 		}
 		.place {
 			text-shadow: none;
-		}
-		.sky,
-		section {
-			scroll-margin-top: 3.75rem;
 		}
 		.strap {
 			padding-bottom: 1.9125rem;

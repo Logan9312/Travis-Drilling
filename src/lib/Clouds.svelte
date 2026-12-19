@@ -97,6 +97,11 @@
 	}
 
 	@media (max-width: 54rem) {
+		.clouds {
+			/* Keep the fixed header above the other photo sections. */
+			z-index: 2;
+			padding-top: var(--mobile-header-height);
+		}
 		.top {
 			width: 94%;
 			margin: 1.6312rem auto 0;
