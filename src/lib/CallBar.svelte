@@ -3,9 +3,8 @@
 	import PhoneLink from '$lib/PhoneLink.svelte';
 	import { navItems } from '$lib/site';
 
-	// Once the header has scrolled away, a slim bar keeps the phone number (and, on
-	// wide screens, the links) within reach. It steps aside while a page's own large
-	// number is on screen, and without JavaScript it simply never appears.
+	// On desktop, keep the links and phone handy once the header scrolls away.
+	// Step aside while the large number is on screen.
 	let scrollY = $state(0);
 	let innerHeight = $state(0);
 	let callBlockInView = $state(false);
@@ -84,20 +83,6 @@
 	}
 	.bar :global(.phone) {
 		font-size: 1.5rem;
-	}
-	@media (max-width: 54rem) {
-		.bar {
-			padding: 0.5rem 5%;
-		}
-		.logo img {
-			height: 2.75rem;
-		}
-		.bar :global(.phone) {
-			font-size: clamp(1.3rem, 5.9vw, 1.6rem);
-		}
-		nav {
-			display: none;
-		}
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.bar {

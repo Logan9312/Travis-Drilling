@@ -102,6 +102,7 @@
 	@media (max-width: 54rem) {
 		/* A short page still ends on the photo: the sky between words and photo takes up the slack. */
 		.page {
+			padding-top: var(--mobile-header-height);
 			display: flex;
 			flex-direction: column;
 		}
