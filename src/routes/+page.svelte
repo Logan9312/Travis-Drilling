@@ -1,45 +1,38 @@
 <script lang="ts">
-	import { Drill, Wrench, Gauge, Droplets, Waves, Shovel, ArrowDown } from 'lucide-svelte';
-	import CallButton from '$lib/CallButton.svelte';
-	import CopyEmailButton from '$lib/CopyEmailButton.svelte';
-	import SectionHeading from '$lib/SectionHeading.svelte';
-	import { email, phone } from '$lib/site';
+	import Clouds from '$lib/Clouds.svelte';
+	import DuskCall from '$lib/DuskCall.svelte';
+	import { phone } from '$lib/site';
+
+	const motto = ['Eat Beef', 'Burn Diesel', 'Drill'];
 
 	const services = [
 		{
-			icon: Drill,
 			title: 'Water Well Drilling',
 			description: 'New water wells drilled for agricultural and residential properties.'
 		},
 		{
-			icon: Wrench,
 			title: 'Servicing & Repair',
 			description:
 				'Service and repair on existing wells, with a range of replacement parts on hand.'
 		},
 		{
-			icon: Gauge,
 			title: 'Pump Installation & Repair',
 			description: 'Supply, installation, and repair of well pumps.'
 		},
 		{
-			icon: Droplets,
 			title: 'Water & Well Testing',
 			description: 'Testing to check your well water and flow.'
 		},
 		{
-			icon: Waves,
 			title: 'Abandonment & Shocking',
 			description:
 				'Decommissioning of unproductive wells, plus shocking and disinfection to keep a well healthy.'
 		},
 		{
-			icon: Shovel,
 			title: 'Backhoe & Trenching',
 			description: 'Trenching and the installation or repair of underground water lines.'
 		}
 	];
-
 	// Home base first, then alphabetical so visitors can find their town.
 	const serviceArea = [
 		'Onoway',
@@ -68,149 +61,459 @@
 	/>
 </svelte:head>
 
-<!-- Hero -->
-<section
-	class="bg-ink relative flex min-h-[74svh] flex-col justify-center overflow-hidden lg:min-h-[78svh]"
->
-	<picture class="absolute inset-0">
-		<source media="(min-width: 64rem)" srcset="/img/rig.webp" />
-		<img
-			src="/img/rig_cropped.webp"
-			alt=""
-			width="672"
-			height="921"
-			fetchpriority="high"
-			class="h-full w-full object-cover"
-		/>
-	</picture>
-	<!-- Scrim weighted to the left, where all the text sits; lets the right-side sky stay bright -->
-	<div
-		class="from-ink/85 via-ink/45 absolute inset-0 bg-gradient-to-r to-transparent"
-		aria-hidden="true"
-	></div>
-	<div
-		class="from-ink/50 absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t to-transparent"
-		aria-hidden="true"
-	></div>
+<div class="home">
+	<!-- Top: header and headline in the clouds of the summer photo -->
+	<Clouds>
+		<h1>Water well drilling <em>and service</em></h1>
+		<p class="place">for farms and homes around Onoway, Alberta.</p>
+	</Clouds>
 
-	<div class="page-container relative z-10 pt-24 pb-12 lg:pt-28 lg:pb-16">
-		<div class="max-w-3xl">
-			<h1
-				class="font-display text-5xl font-extrabold tracking-tight text-white [text-shadow:0_1px_2px_rgb(11_17_23_/_0.6),0_4px_18px_rgb(11_17_23_/_0.4)] sm:text-7xl lg:text-8xl"
-			>
-				Travis Drilling <span class="text-brand">LTD.</span>
-			</h1>
-
-			<p
-				class="mt-6 max-w-xl text-lg leading-relaxed text-white [text-shadow:0_1px_8px_rgb(11_17_23_/_0.6)] sm:text-xl"
-			>
-				Water well drilling and service for farms and homes around Onoway, Alberta.
-			</p>
-
-			<div class="mt-9 flex flex-col gap-3 sm:flex-row">
-				<CallButton />
-				<a
-					href="#services"
-					class="focus-visible:ring-offset-ink inline-flex min-h-14 items-center justify-center gap-2 rounded-md px-3 text-lg font-bold text-white underline decoration-white/50 underline-offset-[6px] [text-shadow:0_1px_6px_rgb(11_17_23_/_0.7)] hover:decoration-white focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:outline-none"
-				>
-					Our services
-					<ArrowDown class="h-5 w-5" aria-hidden="true" />
-				</a>
-			</div>
-		</div>
-	</div>
-</section>
-
-<!-- Services: what we do -->
-<section id="services" class="scroll-mt-20 bg-white pt-14 pb-20 sm:pt-16 sm:pb-28 lg:scroll-mt-24">
-	<div class="page-container">
-		<SectionHeading title="What we do">
-			Drilling, servicing, and maintaining water wells for agricultural and residential properties.
-		</SectionHeading>
-
-		<ul class="mt-12 grid gap-x-12 border-t border-slate-200 sm:grid-cols-2 lg:grid-cols-3">
-			{#each services as service (service.title)}
-				<li class="flex gap-5 border-b border-slate-200 py-7">
-					<div class="text-brand-deep mt-0.5 shrink-0">
-						<service.icon class="h-7 w-7" strokeWidth={1.75} aria-hidden="true" />
-					</div>
-					<div>
-						<h3 class="font-display text-ink text-xl font-bold">{service.title}</h3>
-						<p class="mt-1.5 leading-relaxed text-slate-600">{service.description}</p>
-					</div>
-				</li>
-			{/each}
-		</ul>
-	</div>
-</section>
-
-<!-- Service area: where we work -->
-<section id="area" class="scroll-mt-20 lg:scroll-mt-24 bg-slate-50 py-20 sm:py-28">
-	<div class="page-container">
-		<SectionHeading title="Service area">
-			Based in Onoway. We work in these communities and nearby areas:
-		</SectionHeading>
-
-		<ul
-			class="text-ink mt-10 columns-2 gap-x-10 text-lg font-semibold sm:columns-3 lg:columns-5"
-			aria-label="Towns served"
-		>
-			{#each serviceArea as town (town)}
-				<li class="flex items-center gap-3 py-1.5 break-inside-avoid">
-					<span class="bg-brand h-1.5 w-1.5 shrink-0 rounded-full" aria-hidden="true"></span>
-					{town}
-				</li>
-			{/each}
-		</ul>
-		<p class="mt-8 text-lg text-slate-700">
-			Outside these towns? We cover the surrounding area too.
-			<a
-				href={phone.href}
-				class="text-brand-deep hover:text-ink font-bold whitespace-nowrap underline underline-offset-4"
-				>Call {phone.display}</a
-			> to check.
+	<div class="strap">
+		<p class="motto">
+			{#each motto as line (line)}<span>{line}</span>{/each}
 		</p>
 	</div>
-</section>
 
-<!-- About: who we are -->
-<section id="about" class="scroll-mt-20 lg:scroll-mt-24 bg-white py-20 sm:py-28">
-	<div class="page-container">
-		<div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-			<img
-				src="/img/Drilling_Pit.jpg"
-				alt="A Travis Drilling water well drilling pit at a job site"
-				width="750"
-				height="536"
-				class="order-2 aspect-[4/3] w-full object-cover lg:order-1"
-				loading="lazy"
-			/>
+	<!-- Services: what we do -->
+	<section class="services wrap" id="services">
+		<h2>Our services</h2>
+		<div class="jobs">
+			{#each services as service (service.title)}
+				<div>
+					<h3>{service.title}</h3>
+					<p>{service.description}</p>
+				</div>
+			{/each}
+		</div>
+	</section>
 
-			<div class="order-1 lg:order-2">
-				<SectionHeading title="About Travis Drilling" />
-				<p class="mt-6 text-lg leading-relaxed text-slate-700">
+	<div class="trio">
+		<img
+			class="photo crew"
+			src="/img/home/crew-900.webp"
+			srcset="/img/home/crew-480.webp 480w, /img/home/crew-900.webp 900w"
+			sizes="(max-width: 41rem) 53vw, 22vw"
+			width="900"
+			height="1200"
+			alt="The crew working at the rig"
+			loading="lazy"
+			decoding="async"
+		/>
+		<img
+			class="photo"
+			src="/img/home/pasture-750.webp"
+			srcset="/img/home/pasture-420.webp 420w, /img/home/pasture-750.webp 750w"
+			sizes="(max-width: 41rem) 47vw, 40vw"
+			width="750"
+			height="536"
+			alt="Drilling in a cattle pasture"
+			loading="lazy"
+			decoding="async"
+		/>
+		<img
+			class="photo"
+			src="/img/home/treeline-1200.webp"
+			srcset="/img/home/treeline-640.webp 640w, /img/home/treeline-1200.webp 1200w"
+			sizes="(max-width: 41rem) 47vw, 38vw"
+			width="1200"
+			height="900"
+			alt="Rig and trucks in a snowy clearing"
+			loading="lazy"
+			decoding="async"
+		/>
+	</div>
+
+	<!-- About: who we are -->
+	<div class="sky sky-about" id="about">
+		<div class="skytext">
+			<section class="about">
+				<h2>About Travis Drilling</h2>
+				<p>
 					Travis Drilling is a locally owned and operated water well business based in Onoway,
 					Alberta. We drill new wells and look after existing ones for farms and homes across the
 					area.
 				</p>
-			</div>
+			</section>
+		</div>
+		<div class="skyphoto">
+			<img
+				class="photo"
+				src="/img/home/frost-2000.webp"
+				srcset="/img/home/frost-1000.webp 1000w, /img/home/frost-1400.webp 1400w, /img/home/frost-2000.webp 2000w"
+				sizes="100vw"
+				width="2000"
+				height="1500"
+				alt="Drilling on a frosty morning"
+				loading="lazy"
+				decoding="async"
+			/>
 		</div>
 	</div>
-</section>
 
-<!-- Contact: the call -->
-<section id="contact" class="bg-ink py-20 sm:py-28">
-	<div class="page-container">
-		<SectionHeading title="Get an estimate" surface="dark">
-			Need a well drilled, a pump repaired, or your water tested? Give us a call.
-		</SectionHeading>
-
-		<div class="mt-10 flex flex-col items-start gap-5">
-			<CallButton class="w-full sm:w-auto" />
-			<p class="flex flex-wrap items-center gap-x-2 text-slate-300">
-				<span>Or email</span>
-				<CopyEmailButton {email} tone="dark" textClass="font-bold" />
-			</p>
+	<!-- Service area: where we work -->
+	<div class="sky sky-area" id="area">
+		<div class="skytext">
+			<section class="area">
+				<h2>Service area</h2>
+				<p>Based in Onoway. We work in these communities:</p>
+				<ul aria-label="Towns served">
+					{#each serviceArea as town (town)}
+						<li>{town}</li>
+					{/each}
+				</ul>
+				<p>
+					Outside these towns? We cover the surrounding area too. Call
+					<a href={phone.href}>{phone.display}</a> to check.
+				</p>
+			</section>
+		</div>
+		<div class="skyphoto">
+			<img
+				class="photo"
+				src="/img/home/hilltop-2000.webp"
+				srcset="/img/home/hilltop-1000.webp 1000w, /img/home/hilltop-1400.webp 1400w, /img/home/hilltop-2000.webp 2000w"
+				sizes="100vw"
+				width="2000"
+				height="1500"
+				alt="Rig at work on a hilltop in Alberta"
+				loading="lazy"
+				decoding="async"
+			/>
 		</div>
 	</div>
-</section>
+
+	<!-- Contact: the call -->
+	<section id="contact">
+		<DuskCall>
+			<h2>Get an estimate</h2>
+			<p>Need a well drilled, a pump repaired, or your water tested? Give us a call.</p>
+		</DuskCall>
+	</section>
+</div>
+
+<style>
+	/* Lengths were drawn against an 18px base, so the page sets that size itself. */
+	.home {
+		--blue: var(--color-brand);
+		--ink: var(--color-ink);
+		--deep: var(--color-brand-deep);
+		--space: clamp(4.1625rem, 7vw, 7.875rem);
+		--gap: 6px;
+		font: 1.125rem/1.44 var(--font-sans);
+		color: var(--ink);
+		background: white;
+		overflow-x: clip;
+	}
+	a {
+		text-underline-offset: 0.22em;
+	}
+	a:focus-visible {
+		outline: 3px solid var(--blue);
+		outline-offset: 3px;
+	}
+	h1,
+	h2,
+	h3 {
+		font-family: var(--font-display);
+		font-weight: 400;
+		letter-spacing: -0.026em;
+		word-spacing: 0.06em;
+		text-wrap: balance;
+	}
+	h2 {
+		font-size: clamp(2.07rem, 3.26vw, 3.4312rem);
+		line-height: 1.15;
+		margin: 0 0 0.48em;
+	}
+	h3 {
+		font-size: clamp(1.2375rem, 1.6vw, 1.6312rem);
+		line-height: 1.26;
+		color: var(--deep);
+		margin: 0 0 0.28em;
+	}
+	/* A header link lands its section flush under the slim bar; the section's own
+	   top space gives the heading air. */
+	.sky,
+	section {
+		scroll-margin-top: 4.5rem;
+	}
+	.wrap {
+		width: min(88%, 72rem);
+		margin-inline: auto;
+	}
+	.photo {
+		display: block;
+		max-width: none;
+		object-fit: cover;
+	}
+
+	/* Top: the headline is set in the clouds of the summer photo */
+	h1 {
+		max-width: 8.55em;
+		margin: auto;
+		font-size: clamp(2.7rem, 4.8vw, 5.9062rem);
+		line-height: 1.065;
+		text-transform: uppercase;
+	}
+	h1 em {
+		display: block;
+		font: inherit;
+	}
+	.place {
+		max-width: 17em;
+		margin: 0.85em auto 0;
+		font:
+			500 clamp(1.125rem, 1.67vw, 1.6538rem) / 1.4 'Bitter',
+			Georgia,
+			serif;
+		text-wrap: balance;
+		text-shadow:
+			0 1px 6px white,
+			0 0 16px white;
+	}
+	/* Motto band */
+	.strap {
+		padding: 0.6188rem 0 2.7rem;
+		background: var(--ink);
+		color: white;
+		text-align: center;
+	}
+	.motto {
+		display: flex;
+		align-items: center;
+		gap: 0.58em;
+		width: fit-content;
+		margin: auto;
+		font:
+			400 clamp(1.7438rem, 3.1vw, 3.5437rem) / 1.1 'Sancreek',
+			Georgia,
+			serif;
+		text-transform: uppercase;
+	}
+	.motto span {
+		display: flex;
+		align-items: center;
+		white-space: nowrap;
+	}
+	.motto span + span::before {
+		content: '';
+		width: 0.2em;
+		height: 0.2em;
+		margin-right: 0.7em;
+		background: var(--blue);
+		transform: rotate(45deg);
+	}
+
+	/* Sky sections: the words sit in the sky of the section's own photo */
+	.sky {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+		background: white;
+	}
+	.skyphoto {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+	}
+	.skyphoto .photo {
+		position: absolute;
+		left: 0;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+	}
+	.skyphoto::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+	.skytext {
+		position: relative;
+		width: min(88%, 72rem);
+		margin: auto;
+	}
+	.skytext section {
+		width: 44%;
+	}
+	.about p {
+		max-width: 42ch;
+		font-size: clamp(1.2375rem, 1.55vw, 1.485rem);
+	}
+
+	.sky-about {
+		height: max(54vw, 38.25rem);
+	}
+	.sky-about .skytext {
+		padding-top: 5.2vw;
+	}
+	.sky-about .photo {
+		bottom: -13vw;
+		mask-image: linear-gradient(transparent 12%, black 34%);
+	}
+	.sky-about .skyphoto::before {
+		background: radial-gradient(
+			ellipse 36% 42% at 24% 29%,
+			white 12%,
+			#ffffffd6 52%,
+			transparent 96%
+		);
+	}
+
+	.sky-area {
+		height: max(59vw, 46.125rem);
+	}
+	.sky-area .skytext {
+		padding-top: clamp(1.8rem, 2.4vw, 3rem);
+	}
+	.sky-area .skytext section {
+		width: 47%;
+		margin-left: auto;
+	}
+	.sky-area .photo {
+		bottom: -19vw;
+		mask-image: linear-gradient(transparent 3%, black 30%);
+	}
+	/* The white stays in the photo's own sky and is gone before the treeline. */
+	.sky-area .skyphoto::before {
+		background: radial-gradient(
+			ellipse 38% 36% at 74% 17%,
+			white 34%,
+			#ffffffd4 64%,
+			transparent 98%
+		);
+	}
+
+	/* Services */
+	.services {
+		max-width: 58.5rem;
+		padding-block: var(--space);
+	}
+	.services h2 {
+		margin-bottom: 0.75em;
+	}
+	/* Read down the first column, then down the second; each pair shares a row. */
+	.jobs {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		grid-template-rows: repeat(3, auto);
+		grid-auto-flow: column;
+		gap: 1.7438rem 8%;
+	}
+	.jobs p {
+		max-width: 39ch;
+		font-size: 1.2038rem;
+	}
+
+	/* Three job photos in a strip, each shown whole */
+	.trio {
+		display: grid;
+		grid-template-columns: 0.75fr 1.4fr 1.333fr;
+		grid-template-rows: minmax(0, 1fr);
+		gap: var(--gap);
+		aspect-ratio: 3.483;
+	}
+	.trio .photo {
+		width: 100%;
+		height: 100%;
+		min-height: 0;
+	}
+
+	/* Service area: towns in columns, read down, home base first */
+	.area ul {
+		columns: 3;
+		column-gap: 1.5rem;
+		margin: 1.4062rem 0;
+		font-weight: 640;
+		line-height: 1.75;
+	}
+	.area li {
+		break-inside: avoid;
+		white-space: nowrap;
+	}
+	.area p a {
+		color: var(--deep);
+		font-weight: 700;
+		text-decoration: underline;
+		white-space: nowrap;
+	}
+
+	@media (max-width: 54rem) {
+		h1 {
+			font-size: min(8.7vw, 3.4875rem);
+		}
+		.place {
+			text-shadow: none;
+		}
+		.sky,
+		section {
+			scroll-margin-top: 3.75rem;
+		}
+		.strap {
+			padding-bottom: 1.9125rem;
+		}
+		.area ul {
+			columns: 2;
+		}
+		.motto {
+			font-size: min(4.95vw, 2.025rem);
+		}
+
+		/* Words first, then the photo fading in beneath them */
+		.sky {
+			height: auto;
+		}
+		.sky .skytext {
+			padding-top: var(--space);
+		}
+		.skytext section,
+		.sky-area .skytext section {
+			width: auto;
+			max-width: 33.75rem;
+			margin: 0;
+		}
+		.skyphoto {
+			position: relative;
+			inset: auto;
+			margin-top: -4vw;
+		}
+		.skyphoto .photo {
+			position: relative;
+			bottom: auto;
+		}
+		.skyphoto::before {
+			display: none;
+		}
+		.sky-about .photo {
+			aspect-ratio: 1.5;
+			object-position: 50% 30%;
+			mask-image: linear-gradient(transparent 2%, black 30%);
+		}
+		.sky-area .photo {
+			aspect-ratio: 1.42;
+			object-position: 35% 22%;
+			mask-image: linear-gradient(transparent 3%, black 30%);
+		}
+	}
+
+	@media (max-width: 41rem) {
+		/* The tall photo beside the two wide ones; the tracks follow the photos' own
+		   shapes, so all three are still shown whole. */
+		.trio {
+			grid-template-columns: 1.098fr 1fr;
+			grid-template-rows: 0.714fr 0.75fr;
+			aspect-ratio: 1.433;
+		}
+		.trio .crew {
+			grid-row: 1 / 3;
+		}
+		.services {
+			max-width: 29.25rem;
+		}
+		.jobs {
+			display: flex;
+			flex-direction: column;
+		}
+	}
+</style>

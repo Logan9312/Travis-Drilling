@@ -1,5 +1,6 @@
-// Single source for contact details and site navigation. Navbar, Footer,
-// pages, and the 404 page all read from here so they cannot drift apart.
+// Single source for contact details and site navigation. The header, the slim
+// bar, the last line of each page, and the pages themselves all read from here
+// so they cannot drift apart.
 
 export const phone = {
 	display: '(780) 974-3184',
@@ -10,12 +11,12 @@ export const email = 'travisdrillingltd@gmail.com';
 
 export const location = 'Onoway, Alberta';
 
-// Ordered by what visitors come for: what we do, where we work, who we are,
-// how to reach us. Home owns the first three as sections; Contact is a page.
+// In the order Home runs: what we do, who we are, where we work, how to reach
+// us. Home owns the first three as sections; Contact is a page.
 export const navItems = [
 	{ href: '/#services', label: 'Services' },
-	{ href: '/#area', label: 'Service area' },
 	{ href: '/#about', label: 'About' },
+	{ href: '/#area', label: 'Service area' },
 	{ href: '/Contact', label: 'Contact' }
 ];
 

@@ -1,9 +1,6 @@
 <script lang="ts">
-	import { ArrowRight } from 'lucide-svelte';
-	import CallButton from '$lib/CallButton.svelte';
-	import CopyEmailButton from '$lib/CopyEmailButton.svelte';
-	import SectionHeading from '$lib/SectionHeading.svelte';
-	import { email, location, phone } from '$lib/site';
+	import DuskCall from '$lib/DuskCall.svelte';
+	import { location, phone } from '$lib/site';
 </script>
 
 <svelte:head>
@@ -14,63 +11,39 @@
 	/>
 </svelte:head>
 
-<section class="bg-ink py-10 sm:py-20">
-	<div class="page-container">
-		<SectionHeading title="Contact us" level={1} surface="dark">
-			Call or email about a well, a pump, or anything else. Based in Onoway, serving the surrounding
-			area.
-		</SectionHeading>
-	</div>
-</section>
+<DuskCall header>
+	<h1>Contact us</h1>
+	<p>Call or email about a well, a pump, or anything else.</p>
+	{#snippet after()}
+		<p class="where">
+			Based in {location}, serving the surrounding area.
+			<a href="/#area">Towns we serve</a>
+		</p>
+	{/snippet}
+</DuskCall>
 
-<section class="bg-white py-10 sm:py-20">
-	<div class="page-container grid gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] xl:gap-20">
-		<dl class="divide-y divide-slate-200 border-y border-slate-200">
-			<div class="grid gap-3 py-7 sm:grid-cols-[9rem_1fr] sm:items-center sm:gap-8">
-				<dt class="font-display text-sm font-bold tracking-wider text-slate-500 uppercase">
-					Phone
-				</dt>
-				<dd>
-					<CallButton surface="light" class="w-full sm:w-auto" />
-				</dd>
-			</div>
-
-			<div class="grid gap-2 py-7 sm:grid-cols-[9rem_1fr] sm:items-baseline sm:gap-8">
-				<dt class="font-display text-sm font-bold tracking-wider text-slate-500 uppercase">
-					Email
-				</dt>
-				<dd>
-					<CopyEmailButton {email} textClass="text-lg font-bold sm:text-xl" />
-				</dd>
-			</div>
-
-			<div class="grid gap-2 py-7 sm:grid-cols-[9rem_1fr] sm:items-baseline sm:gap-8">
-				<dt class="font-display text-sm font-bold tracking-wider text-slate-500 uppercase">
-					Location
-				</dt>
-				<dd>
-					<p class="text-ink text-xl font-bold">{location}, Canada</p>
-					<a
-						href="/#area"
-						class="text-brand-deep hover:text-ink mt-1 inline-flex min-h-10 items-center gap-1.5 font-bold underline-offset-4 hover:underline"
-					>
-						Towns we serve
-						<ArrowRight class="h-4 w-4" aria-hidden="true" />
-					</a>
-				</dd>
-			</div>
-		</dl>
-
-		<!-- Photo fills the height of the details list, never stretches it. -->
-		<div class="relative hidden lg:block">
-			<img
-				src="/img/rig_cropped.jpg"
-				alt="Travis Drilling's rig set up at a water well job site"
-				width="672"
-				height="921"
-				class="absolute inset-0 h-full w-full object-cover object-[60%_80%]"
-				loading="lazy"
-			/>
-		</div>
-	</div>
-</section>
+<style>
+	h1 {
+		margin-bottom: 0.4em;
+		font: 400 clamp(2.07rem, 3.26vw, 3.4312rem) / 1.15 var(--font-display);
+		letter-spacing: -0.026em;
+	}
+	.where {
+		margin-top: 0.4rem;
+	}
+	a {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: fit-content;
+		min-height: 44px;
+		margin-inline: auto;
+		font-weight: 700;
+		text-decoration: underline;
+		text-underline-offset: 0.22em;
+	}
+	a:focus-visible {
+		outline: 3px solid var(--color-brand);
+		outline-offset: 3px;
+	}
+</style>

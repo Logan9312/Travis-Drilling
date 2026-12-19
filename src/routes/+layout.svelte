@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import Footer from '$lib/Footer.svelte';
-	import Navbar from '$lib/Navbar.svelte';
+	import CallBar from '$lib/CallBar.svelte';
+	import SignOff from '$lib/SignOff.svelte';
 	import '../app.css';
 	let { children } = $props();
 
@@ -118,11 +118,11 @@
 		}
 	</script>
 
-	<Navbar />
+	<CallBar />
 
 	<main class="flex grow flex-col">
 		{@render children()}
 	</main>
 
-	<Footer />
+	<SignOff />
 </div>
