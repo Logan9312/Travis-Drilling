@@ -23,13 +23,13 @@
 	);
 
 	const labelClass = $derived(
-		copied
-			? tone === 'dark'
-				? 'border-white text-white'
-				: 'border-brand-deep text-brand-deep'
-			: tone === 'dark'
-				? 'border-white/80 text-white group-hover:border-white'
-				: 'border-slate-400 text-slate-700 group-hover:border-brand-deep group-hover:text-brand-deep'
+		tone === 'dark'
+			? copied
+				? 'text-white'
+				: 'text-white/85 group-hover:text-white'
+			: copied
+				? 'text-brand-deep'
+				: 'text-slate-700 group-hover:text-brand-deep'
 	);
 
 	function copyWithFallback(text: string) {
@@ -78,9 +78,9 @@
 	onclick={copyEmail}
 	aria-label="Copy email address {email}"
 >
-	<span class="{textClass} min-w-0 wrap-anywhere">{email}</span>
+	<span class="address {textClass} min-w-0 wrap-anywhere">{email}</span>
 	<span
-		class="{labelClass} inline-flex min-w-[5.75rem] shrink-0 items-center justify-center gap-1.5 rounded-md border-2 px-2.5 py-1.5 text-sm font-bold transition-colors"
+		class="action {labelClass} inline-flex min-w-[4.6rem] shrink-0 items-center gap-1.5 text-sm font-bold transition-colors"
 		aria-hidden="true"
 	>
 		{#if copied}
@@ -93,3 +93,30 @@
 	</span>
 </button>
 <span class="sr-only" role="status">{copied ? 'Email address copied' : ''}</span>
+
+<style>
+	@media (max-width: 54rem) {
+		button {
+			justify-content: center;
+			column-gap: 0.5rem;
+		}
+		.address {
+			font-weight: 500;
+			text-decoration: none;
+		}
+		.action {
+			/* Reserve room for "Copied" without shifting the address. */
+			min-width: 4.25rem;
+			justify-content: center;
+			color: inherit;
+			text-decoration: underline;
+			text-underline-offset: 0.22em;
+		}
+	}
+
+	@media (max-width: 22rem) {
+		button {
+			font-size: 1rem;
+		}
+	}
+</style>
