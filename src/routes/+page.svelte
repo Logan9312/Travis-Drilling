@@ -342,6 +342,8 @@
 		font-size: clamp(1.2375rem, 1.55vw, 1.485rem);
 	}
 
+	/* The words sit straight on the pale side of this photo's own sky. The white at
+	   the top is gone before it reaches the rig's mast. */
 	.sky-about {
 		height: max(54vw, 38.25rem);
 	}
@@ -349,16 +351,23 @@
 		padding-top: 5.2vw;
 	}
 	.sky-about .photo {
-		bottom: -13vw;
-		mask-image: linear-gradient(transparent 12%, black 34%);
+		top: -3vw;
+		mask-image: linear-gradient(
+			transparent 4%,
+			#0000001f 6.5%,
+			#00000061 9.5%,
+			#000000b3 12.5%,
+			black 15.5%
+		);
 	}
 	.sky-about .skyphoto::before {
-		background: radial-gradient(
-			ellipse 36% 42% at 24% 29%,
-			white 12%,
-			#ffffffd6 52%,
-			transparent 96%
-		);
+		display: none;
+	}
+	/* On narrower wide screens the words stay wide enough to end above the trees. */
+	@media (min-width: 54.01rem) {
+		.about {
+			min-width: 24rem;
+		}
 	}
 
 	.sky-area {
@@ -480,15 +489,18 @@
 		}
 		.skyphoto .photo {
 			position: relative;
+			top: auto;
 			bottom: auto;
 		}
 		.skyphoto::before {
 			display: none;
 		}
+		/* This sky is too blue to fade into white, so the photo keeps a clean edge. */
+		.sky-about .skyphoto {
+			margin-top: 1.5rem;
+		}
 		.sky-about .photo {
-			aspect-ratio: 1.5;
-			object-position: 50% 30%;
-			mask-image: linear-gradient(transparent 2%, black 30%);
+			mask-image: none;
 		}
 		.sky-area .photo {
 			aspect-ratio: 1.42;

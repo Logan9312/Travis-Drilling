@@ -22,14 +22,16 @@
 			: 'text-brand-deep focus-visible:ring-brand-deep focus-visible:ring-offset-white'
 	);
 
+	// The label is plain words beside the address, so the only outline in a call
+	// block is the one around the phone number.
 	const labelClass = $derived(
-		copied
-			? tone === 'dark'
-				? 'border-white text-white'
-				: 'border-brand-deep text-brand-deep'
-			: tone === 'dark'
-				? 'border-white/80 text-white group-hover:border-white'
-				: 'border-slate-400 text-slate-700 group-hover:border-brand-deep group-hover:text-brand-deep'
+		tone === 'dark'
+			? copied
+				? 'text-white'
+				: 'text-white/85 group-hover:text-white'
+			: copied
+				? 'text-brand-deep'
+				: 'text-slate-700 group-hover:text-brand-deep'
 	);
 
 	function copyWithFallback(text: string) {
@@ -80,7 +82,7 @@
 >
 	<span class="{textClass} min-w-0 wrap-anywhere">{email}</span>
 	<span
-		class="{labelClass} inline-flex min-w-[5.75rem] shrink-0 items-center justify-center gap-1.5 rounded-md border-2 px-2.5 py-1.5 text-sm font-bold transition-colors"
+		class="{labelClass} inline-flex min-w-[4.6rem] shrink-0 items-center gap-1.5 text-sm font-bold transition-colors"
 		aria-hidden="true"
 	>
 		{#if copied}
