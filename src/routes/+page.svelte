@@ -162,7 +162,7 @@
 					{/each}
 				</ul>
 				<p>
-					Outside these towns? We cover the surrounding area too. Call
+					Surrounding areas are covered too. Call
 					<a href={phone.href}>{phone.display}</a> to check.
 				</p>
 			</section>
