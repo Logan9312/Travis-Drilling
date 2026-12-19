@@ -22,7 +22,10 @@
 			d="M5.9 2.1c1.1-.5 1.8-.2 2.3.9l1.72 3.7c.33.82-.04 1.48-.74 2.09l-1.38 1.2c1.28 2.76 3.61 5.1 6.34 6.29l1.18-1.47c.59-.73 1.34-1 2.08-.65l3.72 1.72c1.01.46 1.22 1.27.87 2.23-.8 2.3-2.45 3.76-5.26 3.31C10 20.4 3.54 14.12 2.32 7.22 1.86 4.65 3.6 3 5.9 2.1Z"
 		/>
 	</svg>
-	<span>{phone.display}</span>
+	<span
+		><span class="paren">(</span>{phone.areaCode}<span class="paren">)</span>
+		{phone.localNumber}</span
+	>
 </a>
 
 <style>
@@ -35,20 +38,19 @@
 		font: 600 clamp(1.3725rem, 1.95vw, 2.025rem) / 1.35 var(--font-label);
 		white-space: nowrap;
 		text-decoration: none;
-		text-underline-offset: 0.22em;
+		--accent: var(--color-brand-deep);
 	}
-	/* The rule under the number is what says "press me"; it thickens on hover. */
-	.line span {
-		text-decoration: underline;
-		text-decoration-color: var(--color-brand-deep);
-		text-decoration-thickness: 0.055em;
-		text-underline-offset: 0.2em;
+	/* Oswald's parentheses extend below the digits. Centre them on the area code. */
+	.paren {
+		position: relative;
+		bottom: 0.08em;
 	}
-	.line.dark span {
-		text-decoration-color: var(--color-brand);
+	/* One continuous rule, independent of the raised parentheses. */
+	.line > span {
+		box-shadow: inset 0 -0.055em var(--accent);
 	}
-	.line:hover span {
-		text-decoration-thickness: 0.1em;
+	.line:hover > span {
+		box-shadow: inset 0 -0.1em var(--accent);
 	}
 	@media (min-width: 54.01rem) {
 		.plate {
@@ -70,10 +72,10 @@
 	svg {
 		width: 0.8em;
 		height: 0.8em;
-		color: var(--color-brand-deep);
+		color: var(--accent);
 	}
-	.dark svg {
-		color: var(--color-brand);
+	.dark {
+		--accent: var(--color-brand);
 	}
 
 	@media (max-width: 54rem) {
@@ -81,8 +83,8 @@
 			gap: 0.33em;
 			font-size: clamp(2.125rem, 10.5vw, 3rem);
 		}
-		.big:hover span {
-			text-decoration: underline;
+		.big:hover > span {
+			box-shadow: inset 0 -0.055em currentColor;
 		}
 		.header {
 			font-size: clamp(1.3rem, 5.9vw, 1.6rem);
