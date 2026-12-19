@@ -24,9 +24,11 @@
 
 	const labelClass = $derived(
 		copied
-			? 'border-brand bg-brand text-ink'
+			? tone === 'dark'
+				? 'border-white text-white'
+				: 'border-brand-deep text-brand-deep'
 			: tone === 'dark'
-				? 'border-white/60 text-white group-hover:border-white'
+				? 'border-white/80 text-white group-hover:border-white'
 				: 'border-slate-400 text-slate-700 group-hover:border-brand-deep group-hover:text-brand-deep'
 	);
 
@@ -72,13 +74,13 @@
 
 <button
 	type="button"
-	class="group {toneClass} inline-flex min-h-10 max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 rounded-md py-1 text-left leading-tight focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+	class="group {toneClass} inline-flex min-h-11 max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-md py-1 text-left leading-tight focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
 	onclick={copyEmail}
 	aria-label="Copy email address {email}"
 >
 	<span class="{textClass} min-w-0 wrap-anywhere">{email}</span>
 	<span
-		class="{labelClass} inline-flex min-w-[5.75rem] shrink-0 items-center justify-center gap-1.5 rounded-md border-2 px-2 py-0.5 text-sm font-bold transition-colors"
+		class="{labelClass} inline-flex min-w-[5.75rem] shrink-0 items-center justify-center gap-1.5 rounded-md border-2 px-2.5 py-1.5 text-sm font-bold transition-colors"
 		aria-hidden="true"
 	>
 		{#if copied}

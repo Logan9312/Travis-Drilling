@@ -3,36 +3,54 @@
 @plugin '@tailwindcss/typography';
 
 @font-face {
-	font-family: 'Archivo';
+	font-family: 'Source Sans 3';
 	font-style: normal;
-	font-weight: 100 900;
+	font-weight: 200 900;
 	font-display: swap;
-	src: url('/fonts/archivo-latin-wght-normal.woff2') format('woff2');
+	src: url('/fonts/source-sans-3-latin-wght-normal.woff2') format('woff2');
 }
 
 @font-face {
-	font-family: 'Atkinson Hyperlegible';
+	font-family: 'Bevan';
 	font-style: normal;
 	font-weight: 400;
 	font-display: swap;
-	src: url('/fonts/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2');
+	src: url('/fonts/bevan-latin-400-normal.woff2') format('woff2');
 }
 
 @font-face {
-	font-family: 'Atkinson Hyperlegible';
+	font-family: 'Oswald';
 	font-style: normal;
-	font-weight: 700;
+	font-weight: 200 700;
 	font-display: swap;
-	src: url('/fonts/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2');
+	src: url('/fonts/oswald-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Bitter';
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url('/fonts/bitter-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Sancreek';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/sancreek-latin-400-normal.woff2') format('woff2');
 }
 
 @theme {
-	/* Body: humanist + highly legible (older / rural / weak-signal readers). */
+	/* Body: plain and readable at small sizes. */
 	--font-sans:
-		'Atkinson Hyperlegible', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
-		'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-	/* Display: sturdy industrial grotesque, steel-stamped / signage weight. */
-	--font-display: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+		'Source Sans 3', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+		'Segoe UI Symbol', 'Noto Color Emoji';
+	/* Headings: a heavy slab, like painted lettering on a truck door. One weight only. */
+	--font-display: 'Bevan', Georgia, serif;
+	/* Navigation, phone numbers and small labels: tall and narrow. */
+	--font-label: 'Oswald', ui-sans-serif, system-ui, sans-serif;
 
 	/* Brand identity: Deep Sky Blue from the logo. Fixed. Paired with logo black. */
 	--color-brand: #00bfff; /* logo blue — fills, icons on dark, the call button */
@@ -70,14 +88,15 @@
 		text-rendering: optimizeLegibility;
 	}
 
-	/* Display face carries all headings; balance short lines, tighten only slightly. */
+	/* Display face carries all headings, in its single weight; balance short lines. */
 	h1,
 	h2,
 	h3,
 	h4 {
 		font-family: var(--font-display);
+		font-weight: 400;
 		text-wrap: balance;
-		letter-spacing: -0.02em;
+		letter-spacing: -0.026em;
 	}
 
 	p {

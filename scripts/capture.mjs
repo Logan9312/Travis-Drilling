@@ -5,13 +5,14 @@
 //
 // Builds the site, serves the production build with `vite preview`, and
 // captures every route at desktop (1440) and phone (390) CSS widths, plus
-// interaction states (mobile menu open, email copied) and the 404 page.
+// interaction states (email copied, a header link followed) and the 404 page.
 // Files are named <nn>-<screen>-<desktop|phone>.png at 1x device scale.
 //
 // Set CHROMIUM_PATH to reuse an already-installed Chromium instead of
 // running `npx playwright install chromium`. On hosts without system browser
 // libraries, also point LD_LIBRARY_PATH (and FONTCONFIG_FILE) at a local copy.
-// Set SKIP_BUILD=1 to reuse the last `vite build` output.
+// Set SKIP_BUILD=1 to reuse the last `vite build` output, and ONLY=01,02 to
+// capture just the shots whose ids start with those numbers.
 
 import { spawn, execSync } from 'node:child_process';
 import { mkdirSync, rmSync } from 'node:fs';
@@ -21,6 +22,7 @@ import { chromium } from 'playwright';
 const outDir = resolve(process.argv[2] ?? 'ux-shots/latest');
 const port = 4791;
 const base = `http://localhost:${port}`;
+const only = process.env.ONLY?.split(',');
 
 const viewports = {
 	desktop: { width: 1440, height: 900 },
@@ -32,12 +34,15 @@ const shots = [
 	{ id: '01-home', path: '/', fullPage: true },
 	{ id: '02-home-fold', path: '/', fullPage: false },
 	{
-		id: '03-home-menu',
+		// Home's own "Get an estimate" block, after the email address is copied.
+		id: '03-home-estimate-copied',
 		path: '/',
-		only: 'phone',
 		fullPage: false,
 		act: async (page) => {
-			await page.getByRole('button', { name: /navigation|menu/i }).click();
+			await page
+				.getByRole('button', { name: /copy .*@/i })
+				.first()
+				.click();
 		}
 	},
 	// /About was folded into Home; the old URL should land on the #about section.
@@ -57,12 +62,15 @@ const shots = [
 	{ id: '07-lowercase-contact', path: '/contact', fullPage: false },
 	{ id: '08-not-found', path: '/does-not-exist', fullPage: true },
 	{
-		// Sticky header + current-section state while reading Home.
-		id: '09-home-scrolled',
+		// Where the "Service area" link in Home's header lands.
+		id: '09-home-area-link',
 		path: '/',
 		fullPage: false,
 		act: async (page) => {
-			await page.evaluate(() => document.getElementById('area')?.scrollIntoView());
+			await page
+				.getByRole('navigation', { name: 'Main' })
+				.getByRole('link', { name: 'Service area' })
+				.click();
 		}
 	}
 ];
@@ -102,6 +110,7 @@ try {
 	for (const [vpName, viewport] of Object.entries(viewports)) {
 		for (const shot of shots) {
 			if (shot.only && shot.only !== vpName) continue;
+			if (only && !only.some((id) => shot.id.startsWith(id))) continue;
 
 			// Fresh context per shot: no carried scroll, height, or component state.
 			const context = await browser.newContext({
@@ -113,8 +122,12 @@ try {
 				permissions: ['clipboard-read', 'clipboard-write']
 			});
 			const page = await context.newPage();
-			// Analytics is irrelevant to layout and slows/flakes captures.
-			await page.route(/googletagmanager|google-analytics/, (route) => route.abort());
+			// Nothing off this machine: analytics is irrelevant to layout, slows captures,
+			// and a capture run must never count as a visit.
+			await page.route(
+				(url) => !url.href.startsWith(base),
+				(route) => route.abort()
+			);
 
 			await page.goto(base + shot.path, { waitUntil: 'networkidle' });
 			await page.evaluate(() => document.fonts.ready);
