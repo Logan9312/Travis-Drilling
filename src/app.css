@@ -7,7 +7,7 @@
 	font-style: normal;
 	font-weight: 200 900;
 	font-display: swap;
-	src: url('/fonts/source-sans-3-latin-wght-normal.woff2') format('woff2');
+	src: url('./lib/fonts/source-sans-3-latin-wght-normal.woff2') format('woff2');
 }
 
 @font-face {
@@ -15,7 +15,7 @@
 	font-style: normal;
 	font-weight: 400;
 	font-display: swap;
-	src: url('/fonts/bevan-latin-400-normal.woff2') format('woff2');
+	src: url('./lib/fonts/bevan-latin-400-normal.woff2') format('woff2');
 }
 
 @font-face {
@@ -23,15 +23,54 @@
 	font-style: normal;
 	font-weight: 200 700;
 	font-display: swap;
-	src: url('/fonts/oswald-latin-wght-normal.woff2') format('woff2');
+	src: url('./lib/fonts/oswald-latin-wght-normal.woff2') format('woff2');
+}
+
+/* Stand-ins while the real faces download: a system face scaled to the same
+   width and line box, so the swap doesn't re-wrap the phone number, the nav or
+   the body text. Arial covers Apple and Windows, Roboto covers Android. */
+@font-face {
+	font-family: 'Oswald Fallback Arial';
+	src: local('Arial'), local('ArialMT');
+	ascent-override: 146.5125%;
+	descent-override: 35.4921%;
+	line-gap-override: 0%;
+	size-adjust: 81.4265%;
+}
+
+@font-face {
+	font-family: 'Oswald Fallback Roboto';
+	src: local('Roboto'), local('Roboto Regular'), local('Roboto-Regular');
+	ascent-override: 146.1915%;
+	descent-override: 35.4144%;
+	line-gap-override: 0%;
+	size-adjust: 81.6053%;
+}
+
+@font-face {
+	font-family: 'Source Sans Fallback Arial';
+	src: local('Arial'), local('ArialMT');
+	ascent-override: 109.2105%;
+	descent-override: 42.6604%;
+	line-gap-override: 0%;
+	size-adjust: 93.7639%;
+}
+
+@font-face {
+	font-family: 'Source Sans Fallback Roboto';
+	src: local('Roboto'), local('Roboto Regular'), local('Roboto-Regular');
+	ascent-override: 108.9713%;
+	descent-override: 42.5669%;
+	line-gap-override: 0%;
+	size-adjust: 93.9697%;
 }
 
 @font-face {
 	font-family: 'Bitter';
 	font-style: normal;
-	font-weight: 100 900;
+	font-weight: 500;
 	font-display: swap;
-	src: url('/fonts/bitter-latin-wght-normal.woff2') format('woff2');
+	src: url('./lib/fonts/bitter-latin-500-normal.woff2') format('woff2');
 }
 
 @font-face {
@@ -39,18 +78,21 @@
 	font-style: normal;
 	font-weight: 400;
 	font-display: swap;
-	src: url('/fonts/sancreek-latin-400-normal.woff2') format('woff2');
+	src: url('./lib/fonts/sancreek-latin-400-normal.woff2') format('woff2');
 }
 
 @theme {
 	/* Body: plain and readable at small sizes. */
 	--font-sans:
-		'Source Sans 3', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-		'Segoe UI Symbol', 'Noto Color Emoji';
+		'Source Sans 3', 'Source Sans Fallback Arial', 'Source Sans Fallback Roboto', ui-sans-serif,
+		system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+		'Noto Color Emoji';
 	/* Headings: a heavy slab, like painted lettering on a truck door. One weight only. */
 	--font-display: 'Bevan', Georgia, serif;
 	/* Navigation, phone numbers and small labels: tall and narrow. */
-	--font-label: 'Oswald', ui-sans-serif, system-ui, sans-serif;
+	--font-label:
+		'Oswald', 'Oswald Fallback Arial', 'Oswald Fallback Roboto', ui-sans-serif, system-ui,
+		sans-serif;
 
 	/* Brand identity: Deep Sky Blue from the logo. Fixed. Paired with logo black. */
 	--color-brand: #00bfff; /* logo blue — fills, icons on dark, the call button */
@@ -114,6 +156,15 @@
 
 	p {
 		text-wrap: pretty;
+	}
+
+	/* A <picture> only chooses the file; its <img> is laid out as if it stood alone
+	   (and its <source>s must not become grid items in its place). */
+	picture {
+		display: contents;
+	}
+	picture > source {
+		display: none;
 	}
 }
 

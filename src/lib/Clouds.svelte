@@ -1,10 +1,14 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import SkyHeader from '$lib/SkyHeader.svelte';
+	import { photo } from '$lib/photos';
 
 	// How Home opens: the header and the headline set in the clouds of the summer
 	// photo, with the rig working below them.
 	let { children }: { children: Snippet } = $props();
+
+	const summer = photo('summer');
+	const sizes = '(max-width: 54rem) 112vw, 104vw';
 </script>
 
 <div class="clouds">
@@ -15,16 +19,19 @@
 	</div>
 
 	<div class="frame">
-		<img
-			class="photo"
-			src="/img/home/summer-1600.webp"
-			srcset="/img/home/summer-900.webp 900w, /img/home/summer-1280.webp 1280w, /img/home/summer-1600.webp 1600w"
-			sizes="(max-width: 54rem) 112vw, 104vw"
-			width="1600"
-			height="1200"
-			alt="Drilling rig and water truck under summer clouds"
-			fetchpriority="high"
-		/>
+		<picture>
+			<source type="image/avif" srcset={summer.avif} {sizes} />
+			<img
+				class="photo"
+				src={summer.src}
+				srcset={summer.webp}
+				{sizes}
+				width="1600"
+				height="1200"
+				alt="Drilling rig and water truck under summer clouds"
+				fetchpriority="high"
+			/>
+		</picture>
 	</div>
 </div>
 

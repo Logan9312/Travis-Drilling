@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import logo from '$lib/img/logo_trim.webp';
 	import PhoneLink from '$lib/PhoneLink.svelte';
 	import { navItems } from '$lib/site';
 
@@ -25,7 +26,7 @@
 
 <div class="bar" class:shown inert={!shown}>
 	<a href="/" class="logo" aria-label="Travis Drilling, home">
-		<img src="/img/logo_trim.png" alt="" width="532" height="288" />
+		<img src={logo} alt="" width="532" height="288" />
 	</a>
 	<nav aria-label="Quick links">
 		{#each navItems as item (item.href)}
