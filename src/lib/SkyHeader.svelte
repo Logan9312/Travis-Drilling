@@ -3,7 +3,7 @@
 	import logo from '$lib/img/logo_trim.webp';
 	import logoWhite from '$lib/img/logo_white_trim.webp';
 	import PhoneLink from '$lib/PhoneLink.svelte';
-	import { navItems } from '$lib/site';
+	import { canonicalPath, navItems } from '$lib/site';
 
 	// Match the opening photo, including when the header stays pinned on mobile.
 	let { tone = 'light' }: { tone?: 'light' | 'dark' } = $props();
@@ -19,7 +19,9 @@
 	</a>
 	<nav aria-label="Main">
 		{#each navItems as item (item.href)}
-			<a href={item.href} aria-current={page.url.pathname === item.href ? 'page' : undefined}
+			<a
+				href={item.href}
+				aria-current={canonicalPath(page.url.pathname) === item.href ? 'page' : undefined}
 				>{item.label}</a
 			>
 		{/each}

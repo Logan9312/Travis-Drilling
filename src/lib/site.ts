@@ -31,3 +31,8 @@ export const canonicalPaths: Record<string, string> = {
 	'/contact': '/Contact',
 	'/about': '/#about'
 };
+
+// The host serves a prebuilt page under any casing of its path (/contact shows
+// Contact without a redirect), so the page itself reads its path through this.
+export const canonicalPath = (pathname: string) =>
+	canonicalPaths[pathname.toLowerCase()] ?? pathname;

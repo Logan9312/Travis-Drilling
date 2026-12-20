@@ -3,11 +3,12 @@
 	import { page } from '$app/state';
 	import CallBar from '$lib/CallBar.svelte';
 	import SignOff from '$lib/SignOff.svelte';
+	import { canonicalPath } from '$lib/site';
 	import '../app.css';
 	let { children } = $props();
 
 	const desktop = new MediaQuery('(width > 54rem)');
-	const canonical = $derived(`https://www.travisdrilling.ca${page.url.pathname}`);
+	const canonical = $derived(`https://www.travisdrilling.ca${canonicalPath(page.url.pathname)}`);
 </script>
 
 <svelte:head>
