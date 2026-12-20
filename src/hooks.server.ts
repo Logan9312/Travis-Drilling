@@ -11,5 +11,9 @@ export const handle: Handle = async ({ event, resolve }) => {
 		redirect(308, targetPath + event.url.search + (hash ? `#${hash}` : ''));
 	}
 
-	return resolve(event);
+	return resolve(event, {
+		// Start on the faces that open every page (headings, navigation) with the HTML.
+		preload: ({ type, path }) =>
+			type === 'js' || type === 'css' || (type === 'font' && /bevan|oswald/.test(path))
+	});
 };

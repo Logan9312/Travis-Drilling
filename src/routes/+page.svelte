@@ -1,9 +1,16 @@
 <script lang="ts">
 	import Clouds from '$lib/Clouds.svelte';
 	import DuskCall from '$lib/DuskCall.svelte';
+	import { photo } from '$lib/photos';
 	import { phone } from '$lib/site';
 
 	const motto = ['Eat Beef', 'Burn Diesel', 'Drill'];
+
+	const crew = photo('crew');
+	const pasture = photo('pasture');
+	const treeline = photo('treeline');
+	const frost = photo('frost');
+	const hilltop = photo('hilltop');
 
 	const services = [
 		{
@@ -87,39 +94,48 @@
 	</section>
 
 	<div class="trio">
-		<img
-			class="photo crew"
-			src="/img/home/crew-900.webp"
-			srcset="/img/home/crew-480.webp 480w, /img/home/crew-900.webp 900w"
-			sizes="(max-width: 41rem) 53vw, 22vw"
-			width="900"
-			height="1200"
-			alt="The crew working at the rig"
-			loading="lazy"
-			decoding="async"
-		/>
-		<img
-			class="photo"
-			src="/img/home/pasture-750.webp"
-			srcset="/img/home/pasture-420.webp 420w, /img/home/pasture-750.webp 750w"
-			sizes="(max-width: 41rem) 47vw, 40vw"
-			width="750"
-			height="536"
-			alt="Drilling in a cattle pasture"
-			loading="lazy"
-			decoding="async"
-		/>
-		<img
-			class="photo"
-			src="/img/home/treeline-1200.webp"
-			srcset="/img/home/treeline-640.webp 640w, /img/home/treeline-1200.webp 1200w"
-			sizes="(max-width: 41rem) 47vw, 38vw"
-			width="1200"
-			height="900"
-			alt="Rig and trucks in a snowy clearing"
-			loading="lazy"
-			decoding="async"
-		/>
+		<picture>
+			<source type="image/avif" srcset={crew.avif} sizes="(max-width: 41rem) 53vw, 22vw" />
+			<img
+				class="photo crew"
+				src={crew.src}
+				srcset={crew.webp}
+				sizes="(max-width: 41rem) 53vw, 22vw"
+				width="900"
+				height="1200"
+				alt="The crew working at the rig"
+				loading="lazy"
+				decoding="async"
+			/>
+		</picture>
+		<picture>
+			<source type="image/avif" srcset={pasture.avif} sizes="(max-width: 41rem) 47vw, 40vw" />
+			<img
+				class="photo"
+				src={pasture.src}
+				srcset={pasture.webp}
+				sizes="(max-width: 41rem) 47vw, 40vw"
+				width="750"
+				height="536"
+				alt="Drilling in a cattle pasture"
+				loading="lazy"
+				decoding="async"
+			/>
+		</picture>
+		<picture>
+			<source type="image/avif" srcset={treeline.avif} sizes="(max-width: 41rem) 47vw, 38vw" />
+			<img
+				class="photo"
+				src={treeline.src}
+				srcset={treeline.webp}
+				sizes="(max-width: 41rem) 47vw, 38vw"
+				width="1200"
+				height="900"
+				alt="Rig and trucks in a snowy clearing"
+				loading="lazy"
+				decoding="async"
+			/>
+		</picture>
 	</div>
 
 	<!-- About: who we are -->
@@ -135,17 +151,20 @@
 			</section>
 		</div>
 		<div class="skyphoto">
-			<img
-				class="photo"
-				src="/img/home/frost-2000.webp"
-				srcset="/img/home/frost-1000.webp 1000w, /img/home/frost-1400.webp 1400w, /img/home/frost-2000.webp 2000w"
-				sizes="100vw"
-				width="2000"
-				height="1500"
-				alt="Drilling on a frosty morning"
-				loading="lazy"
-				decoding="async"
-			/>
+			<picture>
+				<source type="image/avif" srcset={frost.avif} sizes="100vw" />
+				<img
+					class="photo"
+					src={frost.src}
+					srcset={frost.webp}
+					sizes="100vw"
+					width="2000"
+					height="1500"
+					alt="Drilling on a frosty morning"
+					loading="lazy"
+					decoding="async"
+				/>
+			</picture>
 		</div>
 	</div>
 
@@ -167,17 +186,20 @@
 			</section>
 		</div>
 		<div class="skyphoto">
-			<img
-				class="photo"
-				src="/img/home/hilltop-2000.webp"
-				srcset="/img/home/hilltop-1000.webp 1000w, /img/home/hilltop-1400.webp 1400w, /img/home/hilltop-2000.webp 2000w"
-				sizes="100vw"
-				width="2000"
-				height="1500"
-				alt="Rig at work on a hilltop in Alberta"
-				loading="lazy"
-				decoding="async"
-			/>
+			<picture>
+				<source type="image/avif" srcset={hilltop.avif} sizes="100vw" />
+				<img
+					class="photo"
+					src={hilltop.src}
+					srcset={hilltop.webp}
+					sizes="100vw"
+					width="2000"
+					height="1500"
+					alt="Rig at work on a hilltop in Alberta"
+					loading="lazy"
+					decoding="async"
+				/>
+			</picture>
 		</div>
 	</div>
 

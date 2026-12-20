@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import logo from '$lib/img/logo_trim.webp';
+	import logoWhite from '$lib/img/logo_white_trim.webp';
 	import PhoneLink from '$lib/PhoneLink.svelte';
 	import { navItems } from '$lib/site';
 
@@ -10,9 +12,9 @@
 <header class={tone}>
 	<a href="/" class="logo" aria-label="Travis Drilling, home">
 		{#if tone === 'dark'}
-			<img src="/img/logo_white_trim.png" alt="" width="532" height="288" />
+			<img src={logoWhite} alt="" width="532" height="288" />
 		{:else}
-			<img src="/img/logo_trim.png" alt="" width="532" height="288" />
+			<img src={logo} alt="" width="532" height="288" />
 		{/if}
 	</a>
 	<nav aria-label="Main">

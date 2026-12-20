@@ -4,6 +4,7 @@
 	import Crest from '$lib/Crest.svelte';
 	import PhoneLink from '$lib/PhoneLink.svelte';
 	import SkyHeader from '$lib/SkyHeader.svelte';
+	import { photo } from '$lib/photos';
 	import { email } from '$lib/site';
 
 	// The closing call: heading and a line of text (passed in), then the phone
@@ -21,6 +22,8 @@
 		header?: boolean;
 		showEmail?: boolean;
 	} = $props();
+
+	const sunset = photo('sunset');
 </script>
 
 <div class="dusk" class:page={header} data-call-block>
@@ -37,17 +40,22 @@
 		{@render after?.()}
 	</div>
 	<div class="ground">
-		<img
-			class="photo"
-			src="/img/home/sunset-2000.webp"
-			srcset="/img/home/sunset-1000.webp 1000w, /img/home/sunset-1400.webp 1400w, /img/home/sunset-2000.webp 2000w"
-			sizes="100vw"
-			width="2000"
-			height="1500"
-			alt="Sunset behind the trucks"
-			loading="lazy"
-			decoding="async"
-		/>
+		<!-- With the header this block opens the page, so its photo loads first. -->
+		<picture>
+			<source type="image/avif" srcset={sunset.avif} sizes="100vw" />
+			<img
+				class="photo"
+				src={sunset.src}
+				srcset={sunset.webp}
+				sizes="100vw"
+				width="2000"
+				height="1500"
+				alt="Sunset behind the trucks"
+				loading={header ? 'eager' : 'lazy'}
+				fetchpriority={header ? 'high' : 'auto'}
+				decoding="async"
+			/>
+		</picture>
 	</div>
 </div>
 
