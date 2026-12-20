@@ -12,16 +12,15 @@
 		},
 		{
 			title: 'Servicing & Repair',
-			description:
-				'Service and repair on existing wells, with a range of replacement parts on hand.'
+			description: 'Service and repair on existing wells and pressure systems.'
 		},
 		{
 			title: 'Pump Installation & Repair',
 			description: 'Supply, installation, and repair of well pumps.'
 		},
 		{
-			title: 'Water & Well Testing',
-			description: 'Testing to check your well water and flow.'
+			title: 'Well Testing',
+			description: 'Pressure and yield testing to assess your well’s performance and water supply.'
 		},
 		{
 			title: 'Abandonment & Shocking',
