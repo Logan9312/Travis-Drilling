@@ -186,7 +186,7 @@
 	<section id="contact">
 		<DuskCall>
 			<h2>Get an estimate</h2>
-			<p>Need a well drilled, a pump repaired, or your water tested? Give us a call.</p>
+			<p class="text-balance">Need a new well, a pump repair, or a well test? Give us a call.</p>
 		</DuskCall>
 	</section>
 </div>
